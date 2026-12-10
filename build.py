@@ -8,18 +8,27 @@ GITHUB = "https://github.com/muratcanozdemir"
 
 # (path of the Pages site, screenshot, title, one line, tile class)
 TOOLS = [
-    ("nf-doctor", "nf-doctor", "nf-doctor", "Checks a Slurm site before a Nextflow run, and explains failures after one.", "tile--lead"),
+    ("lattice", "lattice", "lattice", "Semantic dataframe operations over Polars, as a library.", "tile--lead"),
     ("Terraform-visualizer", "terraform-visualizer", "Terraform State Visualizer", "State, diffs and plans, viewed in your browser.", "tile--side"),
-    ("cert-checker", "cert-checker", "cert-checker", "Finds TLS hosts affected by Chrome’s planned distrust of P-256 CA keys.", ""),
-    ("lattice", "lattice", "lattice", "Semantic dataframe operations over Polars, as a library.", ""),
+    ("cert-checker", "cert-checker", "cert-checker", "Finds TLS hosts affected by Chrome\u2019s planned distrust of P-256 CA keys.", ""),
     ("grease", "grease", "grease", "Drafts outreach emails from a job posting. You send them.", ""),
-    ("notecast-py", "notecast-py", "notecast", "Turns a folder of notes into a knowledge graph with a local model.", "tile--wide"),
+    ("notecast-py", "notecast-py", "notecast", "Turns a folder of notes into a knowledge graph with a local model.", ""),
 ]
 BOOKS = [
     ("data_structures", "data-structures", "Data Structures", "Data structures and distributed-systems algorithms, with systems built from them."),
     ("pythonings", "pythonings", "pythonings", "Rustlings-style exercises for advanced Python."),
     ("Python-Data-Science", "python-data-science", "Python Data Science", "Machine-learning projects from 2019, revised for current libraries."),
     ("white-hacker-tools", "white-hacker-tools", "ops://cheatsheets", "Command references for security, infrastructure and platform work."),
+]
+# Text rows: (link, title, one line)
+BIO = [
+    (f"{GITHUB}/assay", "assay", "Tests whether a pre-trained biological model beats a tuned baseline on identical splits."),
+    (f"{BASE}/nf-doctor/", "nf-doctor", "Checks a Slurm site before a Nextflow run, and explains failures after one."),
+    (f"{GITHUB}/advanced-nn", "advanced-nn", "Feed-forward and attention layers as one similarity-weighted memory read."),
+    (f"{GITHUB}/mlops-demo", "mlops-demo", "A local, closed MLOps loop with DVC, Nextflow, MLflow and Grafana."),
+]
+OTHER = [
+    (f"{BASE}/chess-endgames/", "chess-endgames", "How strong players scored in endgames, next to what the tablebase says."),
 ]
 
 
@@ -36,18 +45,30 @@ def tile(path, image, title, line, extra="", eager=False):
         </li>'''
 
 
-tools = "\n".join(tile(*t, eager=(i == 0)) for i, t in enumerate(TOOLS))
+def rows(items):
+    return "\n".join(
+        f'''          <li class="row">
+            <h3><a href="{url}">{escape(title)}</a></h3>
+            <p class="tile__line">{escape(line)}</p>
+          </li>'''
+        for url, title, line in items
+    )
+
+
+tools = "\n".join(tile(*t) for t in TOOLS)
 books = "\n".join(tile(*b) for b in BOOKS)
+bio = rows(BIO)
+other = rows(OTHER)
 
 page = f'''<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Murat Can Ozdemir: tools, books and research</title>
-  <meta name="description" content="Infrastructure, software and bioinformatics work by Murat Can Ozdemir.">
+  <title>Murat Can Ozdemir: bioinformatics and infrastructure</title>
+  <meta name="description" content="Bioinformatics, infrastructure and software work by Murat Can Ozdemir.">
   <meta property="og:title" content="Murat Can Ozdemir">
-  <meta property="og:description" content="Infrastructure, software and bioinformatics work.">
+  <meta property="og:description" content="Bioinformatics, infrastructure and software work.">
   <meta property="og:url" content="{BASE}/">
   <link rel="canonical" href="{BASE}/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -58,9 +79,9 @@ page = f'''<!doctype html>
   <header class="top">
     <nav class="pill" aria-label="Site">
       <a class="pill__name" href="./">Murat Can Ozdemir</a>
+      <a class="pill__jump" href="#bio">Bioinformatics</a>
       <a class="pill__jump" href="#tools">Tools</a>
       <a class="pill__jump" href="#books">Books</a>
-      <a class="pill__jump" href="#research">Research</a>
       <a href="{GITHUB}">GitHub</a>
     </nav>
   </header>
@@ -68,16 +89,34 @@ page = f'''<!doctype html>
   <main id="main">
     <section class="hero">
       <div class="container hero__in">
-        <h1>Tools, books and research</h1>
-        <p class="lead">Infrastructure, software and bioinformatics work by Murat Can Ozdemir.</p>
+        <h1>Bioinformatics, and the infrastructure behind it</h1>
+        <p class="lead">Benchmarks, pipeline tools and software by Murat Can Ozdemir.</p>
         <p class="hero__actions">
-          <a class="key key--primary" href="#tools">See the work</a>
+          <a class="key key--primary" href="#bio">See the work</a>
           <a class="key" href="{GITHUB}">GitHub profile</a>
         </p>
       </div>
     </section>
 
-    <section class="section section--first" id="tools" aria-labelledby="tools-h">
+    <section class="section section--first" id="bio" aria-labelledby="bio-h">
+      <div class="container">
+        <h2 id="bio-h">Bioinformatics</h2>
+        <div class="split">
+          <figure class="showcase">
+            <a href="images/somabench-figure.svg"><img class="figure-plot" src="images/somabench-figure.svg" width="942" height="716" alt="Plots of Mutect2 and Strelka2 recall and precision against tumour read depth on four data sources"></a>
+            <figcaption>
+              <h3><a href="{GITHUB}/somabench">somabench</a></h3>
+              <p>How two somatic variant callers degrade as tumour purity and depth fall. Early, research use only.</p>
+            </figcaption>
+          </figure>
+          <ul class="rows">
+{bio}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tools" aria-labelledby="tools-h">
       <div class="container">
         <h2 id="tools-h">Tools</h2>
         <ul class="bento">
@@ -95,16 +134,12 @@ page = f'''<!doctype html>
       </div>
     </section>
 
-    <section class="section" id="research" aria-labelledby="research-h">
+    <section class="section" id="other" aria-labelledby="other-h">
       <div class="container">
-        <h2 id="research-h">Research</h2>
-        <figure class="showcase">
-          <img class="shot shot--show" src="images/chess-endgames.webp" width="1280" height="800" alt="A chessboard showing a rook and pawn endgame beside its tablebase verdict" loading="lazy">
-          <figcaption>
-            <h3><a href="{BASE}/chess-endgames/">Endgame position classes</a></h3>
-            <p>How players rated 2000 and up scored, next to what the tablebase says.</p>
-          </figcaption>
-        </figure>
+        <h2 id="other-h">Other research and experiments</h2>
+        <ul class="rows">
+{other}
+        </ul>
       </div>
     </section>
   </main>

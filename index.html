@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Murat Can Ozdemir: tools, books and research</title>
-  <meta name="description" content="Infrastructure, software and bioinformatics work by Murat Can Ozdemir.">
+  <title>Murat Can Ozdemir: bioinformatics and infrastructure</title>
+  <meta name="description" content="Bioinformatics, infrastructure and software work by Murat Can Ozdemir.">
   <meta property="og:title" content="Murat Can Ozdemir">
-  <meta property="og:description" content="Infrastructure, software and bioinformatics work.">
+  <meta property="og:description" content="Bioinformatics, infrastructure and software work.">
   <meta property="og:url" content="https://muratcanozdemir.github.io/">
   <link rel="canonical" href="https://muratcanozdemir.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -17,9 +17,9 @@
   <header class="top">
     <nav class="pill" aria-label="Site">
       <a class="pill__name" href="./">Murat Can Ozdemir</a>
+      <a class="pill__jump" href="#bio">Bioinformatics</a>
       <a class="pill__jump" href="#tools">Tools</a>
       <a class="pill__jump" href="#books">Books</a>
-      <a class="pill__jump" href="#research">Research</a>
       <a href="https://github.com/muratcanozdemir">GitHub</a>
     </nav>
   </header>
@@ -27,23 +27,56 @@
   <main id="main">
     <section class="hero">
       <div class="container hero__in">
-        <h1>Tools, books and research</h1>
-        <p class="lead">Infrastructure, software and bioinformatics work by Murat Can Ozdemir.</p>
+        <h1>Bioinformatics, and the infrastructure behind it</h1>
+        <p class="lead">Benchmarks, pipeline tools and software by Murat Can Ozdemir.</p>
         <p class="hero__actions">
-          <a class="key key--primary" href="#tools">See the work</a>
+          <a class="key key--primary" href="#bio">See the work</a>
           <a class="key" href="https://github.com/muratcanozdemir">GitHub profile</a>
         </p>
       </div>
     </section>
 
-    <section class="section section--first" id="tools" aria-labelledby="tools-h">
+    <section class="section section--first" id="bio" aria-labelledby="bio-h">
+      <div class="container">
+        <h2 id="bio-h">Bioinformatics</h2>
+        <div class="split">
+          <figure class="showcase">
+            <a href="images/somabench-figure.svg"><img class="figure-plot" src="images/somabench-figure.svg" width="942" height="716" alt="Plots of Mutect2 and Strelka2 recall and precision against tumour read depth on four data sources"></a>
+            <figcaption>
+              <h3><a href="https://github.com/muratcanozdemir/somabench">somabench</a></h3>
+              <p>How two somatic variant callers degrade as tumour purity and depth fall. Early, research use only.</p>
+            </figcaption>
+          </figure>
+          <ul class="rows">
+          <li class="row">
+            <h3><a href="https://github.com/muratcanozdemir/assay">assay</a></h3>
+            <p class="tile__line">Tests whether a pre-trained biological model beats a tuned baseline on identical splits.</p>
+          </li>
+          <li class="row">
+            <h3><a href="https://muratcanozdemir.github.io/nf-doctor/">nf-doctor</a></h3>
+            <p class="tile__line">Checks a Slurm site before a Nextflow run, and explains failures after one.</p>
+          </li>
+          <li class="row">
+            <h3><a href="https://github.com/muratcanozdemir/advanced-nn">advanced-nn</a></h3>
+            <p class="tile__line">Feed-forward and attention layers as one similarity-weighted memory read.</p>
+          </li>
+          <li class="row">
+            <h3><a href="https://github.com/muratcanozdemir/mlops-demo">mlops-demo</a></h3>
+            <p class="tile__line">A local, closed MLOps loop with DVC, Nextflow, MLflow and Grafana.</p>
+          </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tools" aria-labelledby="tools-h">
       <div class="container">
         <h2 id="tools-h">Tools</h2>
         <ul class="bento">
         <li class="tile tile--lead">
-          <img class="shot" src="images/nf-doctor.webp" width="1280" height="800" alt="" fetchpriority="high">
-          <h3><a href="https://muratcanozdemir.github.io/nf-doctor/">nf-doctor</a></h3>
-          <p class="tile__line">Checks a Slurm site before a Nextflow run, and explains failures after one.</p>
+          <img class="shot" src="images/lattice.webp" width="1280" height="800" alt="" loading="lazy">
+          <h3><a href="https://muratcanozdemir.github.io/lattice/">lattice</a></h3>
+          <p class="tile__line">Semantic dataframe operations over Polars, as a library.</p>
         </li>
         <li class="tile tile--side">
           <img class="shot" src="images/terraform-visualizer.webp" width="1280" height="800" alt="" loading="lazy">
@@ -56,16 +89,11 @@
           <p class="tile__line">Finds TLS hosts affected by Chrome’s planned distrust of P-256 CA keys.</p>
         </li>
         <li class="tile ">
-          <img class="shot" src="images/lattice.webp" width="1280" height="800" alt="" loading="lazy">
-          <h3><a href="https://muratcanozdemir.github.io/lattice/">lattice</a></h3>
-          <p class="tile__line">Semantic dataframe operations over Polars, as a library.</p>
-        </li>
-        <li class="tile ">
           <img class="shot" src="images/grease.webp" width="1280" height="800" alt="" loading="lazy">
           <h3><a href="https://muratcanozdemir.github.io/grease/">grease</a></h3>
           <p class="tile__line">Drafts outreach emails from a job posting. You send them.</p>
         </li>
-        <li class="tile tile--wide">
+        <li class="tile ">
           <img class="shot" src="images/notecast-py.webp" width="1280" height="800" alt="" loading="lazy">
           <h3><a href="https://muratcanozdemir.github.io/notecast-py/">notecast</a></h3>
           <p class="tile__line">Turns a folder of notes into a knowledge graph with a local model.</p>
@@ -102,16 +130,15 @@
       </div>
     </section>
 
-    <section class="section" id="research" aria-labelledby="research-h">
+    <section class="section" id="other" aria-labelledby="other-h">
       <div class="container">
-        <h2 id="research-h">Research</h2>
-        <figure class="showcase">
-          <img class="shot shot--show" src="images/chess-endgames.webp" width="1280" height="800" alt="A chessboard showing a rook and pawn endgame beside its tablebase verdict" loading="lazy">
-          <figcaption>
-            <h3><a href="https://muratcanozdemir.github.io/chess-endgames/">Endgame position classes</a></h3>
-            <p>How players rated 2000 and up scored, next to what the tablebase says.</p>
-          </figcaption>
-        </figure>
+        <h2 id="other-h">Other research and experiments</h2>
+        <ul class="rows">
+          <li class="row">
+            <h3><a href="https://muratcanozdemir.github.io/chess-endgames/">chess-endgames</a></h3>
+            <p class="tile__line">How strong players scored in endgames, next to what the tablebase says.</p>
+          </li>
+        </ul>
       </div>
     </section>
   </main>
