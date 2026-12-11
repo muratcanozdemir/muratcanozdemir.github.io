@@ -95,10 +95,10 @@ page = f'''<!doctype html>
   <main id="main">
     <section class="hero">
       <div class="container hero__in">
-        <h1>Bioinformatics, security and the infrastructure behind them</h1>
+        <h1>Bioinformatics, security and infrastructure</h1>
         <p class="lead">Architecture studies, benchmarks, pipeline tools and software by Murat Can Ozdemir.</p>
         <p class="hero__actions">
-          <a class="key key--primary" href="#bio">See the work</a>
+          <a class="key key--primary" href="#security">See the work</a>
           <a class="key" href="{GITHUB}">GitHub profile</a>
         </p>
       </div>
