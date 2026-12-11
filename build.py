@@ -27,6 +27,10 @@ BIO = [
     (f"{GITHUB}/advanced-nn", "advanced-nn", "Feed-forward and attention layers as one similarity-weighted memory read."),
     (f"{GITHUB}/mlops-demo", "mlops-demo", "A local, closed MLOps loop with DVC, Nextflow, MLflow and Grafana."),
 ]
+SECURITY = [
+    (f"{BASE}/agent-security-architecture/ciso-summary/", "CISO summary", "AI agents in a fictional regulated lab company: decisions, risks and trade-offs on one page."),
+    (f"{BASE}/agent-security-architecture/", "Agent security architecture", "Reference architecture, control mapping, risk assessment and roadmap. Study work."),
+]
 OTHER = [
     (f"{BASE}/chess-endgames/", "chess-endgames", "How strong players scored in endgames, next to what the tablebase says."),
 ]
@@ -59,6 +63,7 @@ tools = "\n".join(tile(*t) for t in TOOLS)
 books = "\n".join(tile(*b) for b in BOOKS)
 bio = rows(BIO)
 other = rows(OTHER)
+security = rows(SECURITY)
 
 page = f'''<!doctype html>
 <html lang="en">
@@ -79,6 +84,7 @@ page = f'''<!doctype html>
   <header class="top">
     <nav class="pill" aria-label="Site">
       <a class="pill__name" href="./">Murat Can Ozdemir</a>
+      <a class="pill__jump" href="#security">Security</a>
       <a class="pill__jump" href="#bio">Bioinformatics</a>
       <a class="pill__jump" href="#tools">Tools</a>
       <a class="pill__jump" href="#books">Books</a>
@@ -98,7 +104,16 @@ page = f'''<!doctype html>
       </div>
     </section>
 
-    <section class="section section--first" id="bio" aria-labelledby="bio-h">
+    <section class="section section--first" id="security" aria-labelledby="security-h">
+      <div class="container">
+        <h2 id="security-h">Security and architecture</h2>
+        <ul class="rows">
+{security}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="bio" aria-labelledby="bio-h">
       <div class="container">
         <h2 id="bio-h">Bioinformatics</h2>
         <div class="split">
