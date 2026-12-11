@@ -70,10 +70,10 @@ page = f'''<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Murat Can Ozdemir: bioinformatics and infrastructure</title>
-  <meta name="description" content="Bioinformatics, infrastructure and software work by Murat Can Ozdemir.">
+  <title>Murat Can Ozdemir: bioinformatics, security and infrastructure</title>
+  <meta name="description" content="Bioinformatics, security architecture, infrastructure and software work by Murat Can Ozdemir.">
   <meta property="og:title" content="Murat Can Ozdemir">
-  <meta property="og:description" content="Bioinformatics, infrastructure and software work.">
+  <meta property="og:description" content="Bioinformatics, security architecture, infrastructure and software work.">
   <meta property="og:url" content="{BASE}/">
   <link rel="canonical" href="{BASE}/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -95,8 +95,8 @@ page = f'''<!doctype html>
   <main id="main">
     <section class="hero">
       <div class="container hero__in">
-        <h1>Bioinformatics, and the infrastructure behind it</h1>
-        <p class="lead">Benchmarks, pipeline tools and software by Murat Can Ozdemir.</p>
+        <h1>Bioinformatics, security and the infrastructure behind them</h1>
+        <p class="lead">Architecture studies, benchmarks, pipeline tools and software by Murat Can Ozdemir.</p>
         <p class="hero__actions">
           <a class="key key--primary" href="#bio">See the work</a>
           <a class="key" href="{GITHUB}">GitHub profile</a>
