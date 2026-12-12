@@ -1,4 +1,5 @@
 /* Maps Material for MkDocs variables to the shared tokens. */
+@import url("./tokens.css");
 @import url("./bar.css");
 
 :root {

@@ -1,4 +1,5 @@
 /* Maps GitHub Pages' Primer theme to the shared tokens. */
+@import url("./tokens.css");
 @import url("./bar.css");
 
 body { background: var(--color-paper); color: var(--color-ink); }
