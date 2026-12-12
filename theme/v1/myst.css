@@ -1,0 +1,11 @@
+/* For MyST's book theme. Its dark mode keeps its own colours. */
+@import url("./tokens.css");
+@import url("./bar.css");
+
+body, article, nav { font-family: var(--font-body); }
+article h1, article h2, article h3, article h4 { font-family: var(--font-display); font-weight: 600; font-synthesis: none; letter-spacing: -0.015em; }
+html:not(.dark), html:not(.dark) body { background-color: var(--color-paper); color: var(--color-ink); }
+html:not(.dark) .myst-top-nav { background-color: var(--color-paper); box-shadow: none; border-bottom: 1px solid var(--color-rule); }
+html.dark .mco-bar { --mco-paper: oklch(21% 0.024 262); --mco-hover: oklch(26.5% 0.026 262); --mco-ink: oklch(93% 0.01 250); --mco-rule: oklch(33% 0.03 262); --mco-accent: oklch(76% 0.13 254); }
+/* The sidebar is fixed below the top nav; the bar pushes that nav down by its own height. */
+@media (min-width: 80rem) { .myst-primary-sidebar { padding-top: 53px; } }
