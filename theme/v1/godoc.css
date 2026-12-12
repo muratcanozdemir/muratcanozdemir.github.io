@@ -1,0 +1,19 @@
+/* For the generated Go API pages. Their dark mode keeps its own colours. */
+@import url("./tokens.css");
+@import url("./bar.css");
+
+html { overflow-x: clip; }
+body { font-family: var(--font-body); }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; font-synthesis: none; letter-spacing: -0.015em; }
+/* The pages are a narrow column; the bar still spans the window. */
+.mco-bar { margin: -1.5rem calc(50% - 50vw) 1.5rem; }
+
+@media (prefers-color-scheme: light) {
+  :root { --fg: var(--color-ink); --bg: var(--color-paper); --code: var(--color-paper-2); --link: var(--color-accent); --line: var(--color-rule); }
+  body { color: var(--color-ink); background: var(--color-paper); }
+  a { color: var(--color-accent); }
+}
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; }
+  .mco-bar { --mco-paper: oklch(21% 0.024 262); --mco-hover: oklch(26.5% 0.026 262); --mco-ink: oklch(93% 0.01 250); --mco-rule: oklch(33% 0.03 262); --mco-accent: oklch(76% 0.13 254); }
+}
