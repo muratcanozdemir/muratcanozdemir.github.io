@@ -1,0 +1,15 @@
+/* Maps GitHub Pages' Primer theme to the shared tokens. */
+@import url("./bar.css");
+
+body { background: var(--color-paper); color: var(--color-ink); }
+.markdown-body { font-family: var(--font-body); color: var(--color-ink); }
+.markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 { font-family: var(--font-display); font-weight: 600; font-synthesis: none; letter-spacing: -0.015em; }
+.markdown-body h1, .markdown-body h2, .markdown-body hr { border-color: var(--color-rule); }
+.markdown-body hr { height: 1px; background: var(--color-rule); }
+.markdown-body a { color: var(--color-accent); }
+.markdown-body pre, .markdown-body .highlight pre, .markdown-body code { background-color: var(--color-paper-2); }
+.markdown-body pre code { background-color: transparent; }
+.markdown-body table tr { background-color: var(--color-paper); }
+.markdown-body table tr:nth-child(2n) { background-color: var(--color-paper-2); }
+.markdown-body table th, .markdown-body table td { border-color: var(--color-rule); }
+.markdown-body blockquote { color: var(--color-ink-2); border-color: var(--color-rule-2); }
