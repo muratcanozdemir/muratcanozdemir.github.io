@@ -1,0 +1,33 @@
+/* Maps mdBook's variables to the shared tokens. The dark themes keep their own colours. */
+@import url("./bar.css");
+
+html, body { font-family: var(--font-body); }
+.content h1, .content h2, .content h3, .content h4, .menu-title { font-family: var(--font-display); font-weight: 600; font-synthesis: none; letter-spacing: -0.015em; }
+
+html.light, html:not(.js) {
+  --bg: var(--color-paper);
+  --fg: var(--color-ink);
+  --sidebar-bg: var(--color-paper-2);
+  --sidebar-fg: var(--color-ink);
+  --sidebar-non-existant: var(--color-muted);
+  --sidebar-active: var(--color-accent);
+  --sidebar-spacer: var(--color-rule);
+  --sidebar-header-border-color: var(--color-accent);
+  --links: var(--color-accent);
+  --icons: var(--color-muted);
+  --icons-hover: var(--color-ink);
+  --quote-bg: var(--color-paper-2);
+  --quote-border: var(--color-rule-2);
+  --table-border-color: var(--color-rule);
+  --table-header-bg: var(--color-paper-3);
+  --table-alternate-bg: var(--color-paper-2);
+  --theme-popup-bg: var(--color-paper);
+  --theme-popup-border: var(--color-rule-2);
+}
+html.coal, html.navy, html.ayu { color-scheme: dark; }
+:is(html.coal, html.navy, html.ayu) .mco-bar { background: var(--color-graphite); border-color: var(--color-graphite-2); }
+:is(html.coal, html.navy, html.ayu) .mco-bar a { color: var(--color-graphite-ink); }
+:is(html.coal, html.navy, html.ayu) .mco-bar a:hover { background: var(--color-graphite-2); }
+:is(html.coal, html.navy, html.ayu) .mco-bar a[aria-current] { color: var(--color-accent-2); }
+/* mdBook sets the root size to 62.5%. */
+.mco-bar { font-size: 14px; }

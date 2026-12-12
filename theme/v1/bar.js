@@ -21,5 +21,6 @@
     bar.append(a);
   }
   bar.append(link("https://github.com/muratcanozdemir", "GitHub"));
-  document.body.prepend(bar);
+  // mdBook's sidebar is fixed to the left edge, so there the bar belongs inside the page column.
+  (document.getElementById("mdbook-page-wrapper") || document.body).prepend(bar);
 })();
