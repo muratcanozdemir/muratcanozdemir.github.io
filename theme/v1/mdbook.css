@@ -32,3 +32,5 @@ html.coal, html.navy, html.ayu { color-scheme: dark; }
 :is(html.coal, html.navy, html.ayu) .mco-bar a[aria-current] { color: var(--color-accent-2); }
 /* mdBook sets the root size to 62.5%. */
 .mco-bar { font-size: 14px; }
+/* mdBook's invisible menu-bar hover area (z-index 101) overlaps the bar and takes its clicks. */
+.mco-bar { position: relative; z-index: 102; }
