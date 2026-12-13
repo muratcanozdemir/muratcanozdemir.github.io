@@ -33,6 +33,7 @@ SECURITY = [
 ]
 OTHER = [
     (f"{BASE}/chess-endgames/", "chess-endgames", "How strong players scored in endgames, next to what the tablebase says."),
+    (f"{BASE}/RSA/", "RSA padding demo", "Textbook RSA repeats itself and forges a signature; OAEP beside it. Rust, run in your browser."),
 ]
 
 
