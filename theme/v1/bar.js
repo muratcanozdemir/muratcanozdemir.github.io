@@ -3,7 +3,7 @@
   if (document.querySelector(".mco-bar")) return;
   const sections = [
     ["security", "Security", ["agent-security-architecture"]],
-    ["bio", "Bioinformatics", ["nf-doctor"]],
+    ["bio", "Bioinformatics", ["cell-sift", "nf-doctor"]],
     ["tools", "Tools", ["lattice", "Terraform-visualizer", "cert-checker", "grease", "notecast-py"]],
     ["books", "Books", ["data_structures", "pythonings", "Python-Data-Science", "white-hacker-tools"]],
   ];
