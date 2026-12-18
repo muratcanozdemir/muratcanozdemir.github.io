@@ -23,6 +23,7 @@ BOOKS = [
 # Text rows: (link, title, one line)
 BIO = [
     (f"{GITHUB}/assay", "assay", "Tests whether a pre-trained biological model beats a tuned baseline on identical splits."),
+    (f"{BASE}/cell-sift/", "cell-sift", "Which flow cytometry barcodes stay distinct, and which get confused. Exploratory, on public data."),
     (f"{BASE}/nf-doctor/", "nf-doctor", "Checks a Slurm site before a Nextflow run, and explains failures after one."),
     (f"{GITHUB}/advanced-nn", "advanced-nn", "Feed-forward and attention layers as one similarity-weighted memory read."),
     (f"{GITHUB}/mlops-demo", "mlops-demo", "A local, closed MLOps loop with DVC, Nextflow, MLflow and Grafana."),
