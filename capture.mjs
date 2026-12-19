@@ -1,19 +1,21 @@
-// usage: node capture.mjs <out-dir>   Screenshots each project site at 1280x800 as WebP.
+// usage: node capture.mjs <out-dir> [name]   Screenshots each project site (or one) at 1280x800 as WebP.
+// An entry with a selector list is cropped to those elements instead.
 import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-const out = process.argv[2];
+const [out, only] = process.argv.slice(2);
 const sites = [["lattice"], ["Terraform-visualizer", "terraform-visualizer", "document.getElementById('status').textContent.startsWith('Choose')"],
   ["cert-checker"], ["grease"], ["notecast-py"], ["data_structures", "data-structures"], ["pythonings"],
-  ["Python-Data-Science", "python-data-science"], ["white-hacker-tools"]];
+  ["Python-Data-Science", "python-data-science"], ["white-hacker-tools"],
+  ["cell-sift", "cell-sift", "document.querySelector('#map')?.width > 300 && !!document.querySelector('#mapKey span')", ["#mapKey span", "#map"]]];
 const profile = mkdtempSync(join(tmpdir(), "shots-"));
 const chrome = spawn("google-chrome", ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--remote-debugging-port=0", "--user-data-dir=" + profile, "about:blank"], { stdio: "ignore" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let port;
 for (let i = 0; i < 100 && !port; i++) { await sleep(100); try { port = readFileSync(join(profile, "DevToolsActivePort"), "utf8").split("\n")[0]; } catch {} }
 try {
-  for (const [path, name = path, ready = "true"] of sites) {
+  for (const [path, name = path, ready = "true", crop] of sites.filter(([p, n = p]) => !only || n === only)) {
     const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json();
     const ws = new WebSocket(target.webSocketDebuggerUrl);
     await new Promise((r) => (ws.onopen = r));
@@ -28,7 +30,15 @@ try {
     await js("document.fonts.ready.then(() => true)");
     await sleep(2500);
     const bar = await js("!!document.querySelector('.mco-bar, .home')");
-    const shot = await send("Page.captureScreenshot", { format: "webp", quality: 82 });
+    let area = {};
+    if (crop) {
+      // the box around the listed elements, in page coordinates, at 1.5 times the size for sharpness
+      const clip = await js(`(() => { const r = ${JSON.stringify(crop)}.map((s) => document.querySelector(s).getBoundingClientRect());
+        const x = Math.min(...r.map((q) => q.left)) - 8, y = Math.min(...r.map((q) => q.top)) - 6;
+        return { x: x + scrollX, y: y + scrollY, width: Math.max(...r.map((q) => q.right)) + 8 - x, height: Math.max(...r.map((q) => q.bottom)) + 8 - y, scale: 1.5 }; })()`);
+      area = { clip, captureBeyondViewport: true };
+    }
+    const shot = await send("Page.captureScreenshot", { format: "webp", quality: 82, ...area });
     writeFileSync(join(out, name + ".webp"), Buffer.from(shot.data, "base64"));
     console.log(name, "ready=" + ok, "bar=" + bar);
     ws.close();
