@@ -23,7 +23,7 @@ BOOKS = [
 # Text rows: (link, title, one line)
 BIO = [
     (f"{GITHUB}/assay", "assay", "Tests whether a pre-trained biological model beats a tuned baseline on identical splits."),
-    (f"{BASE}/cell-sift/", "cell-sift", "Which flow cytometry barcodes stay distinct, and which get confused. Exploratory, on public data."),
+    (f"{GITHUB}/somabench", "somabench", "How two somatic variant callers degrade as tumour purity and depth fall. Early, research use only."),
     (f"{BASE}/nf-doctor/", "nf-doctor", "Checks a Slurm site before a Nextflow run, and explains failures after one."),
     (f"{GITHUB}/advanced-nn", "advanced-nn", "Feed-forward and attention layers as one similarity-weighted memory read."),
     (f"{GITHUB}/mlops-demo", "mlops-demo", "A local, closed MLOps loop with DVC, Nextflow, MLflow and Grafana."),
@@ -120,10 +120,10 @@ page = f'''<!doctype html>
         <h2 id="bio-h">Bioinformatics</h2>
         <div class="split">
           <figure class="showcase">
-            <a href="images/somabench-figure.svg"><img class="figure-plot" src="images/somabench-figure.svg" width="942" height="716" alt="Plots of Mutect2 and Strelka2 recall and precision against tumour read depth on four data sources"></a>
+            <a href="{BASE}/cell-sift/"><img class="figure-plot" src="images/cell-sift.webp" width="1104" height="1152" alt="Map of single cells as a neural network sees them: cells carrying a pair of proteins form separate islands, with many three-protein cells scattered between"></a>
             <figcaption>
-              <h3><a href="{GITHUB}/somabench">somabench</a></h3>
-              <p>How two somatic variant callers degrade as tumour purity and depth fall. Early, research use only.</p>
+              <h3><a href="{BASE}/cell-sift/">cell-sift</a></h3>
+              <p>Which flow cytometry barcodes stay distinct, and which get confused. Exploratory, on public data.</p>
             </figcaption>
           </figure>
           <ul class="rows">
