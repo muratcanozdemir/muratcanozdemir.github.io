@@ -33,6 +33,7 @@ SECURITY = [
     (f"{BASE}/agent-security-architecture/", "Agent security architecture", "Reference architecture, control mapping, risk assessment and roadmap. Study work."),
 ]
 OTHER = [
+    (f"{BASE}/claude-code-reality-check/", "Claude Code reality check", "Do popular Claude Code tips contradict each other? A Lean 4 check with an interactive dashboard."),
     (f"{BASE}/chess-endgames/", "chess-endgames", "How strong players scored in endgames, next to what the tablebase says."),
     (f"{BASE}/RSA/", "RSA padding demo", "Textbook RSA repeats itself and forges a signature; OAEP beside it. Rust, run in your browser."),
 ]
