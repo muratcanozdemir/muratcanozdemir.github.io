@@ -14,6 +14,15 @@ TOOLS = [
     ("grease", "grease", "grease", "Drafts outreach emails from a job posting. You send them.", ""),
     ("notecast-py", "notecast-py", "notecast", "Turns a folder of notes into a knowledge graph with a local model.", ""),
 ]
+# Text rows under the Tools tiles
+MORE_TOOLS = [
+    (f"{GITHUB}/terraform-provider-sonarqube", "terraform-provider-sonarqube", "Manages SonarQube projects, quality gates, permissions and more with Terraform."),
+    (f"{GITHUB}/sonarqube-go-client", "sonarqube-go-client", "A Go client and CLI for the SonarQube Server web APIs."),
+    (f"{GITHUB}/anypoint-go-client", "anypoint-go-client", "A Go library and single-binary CLI for the MuleSoft Anypoint Platform."),
+    (f"{GITHUB}/s3-vectors-at-home", "s3-vectors-at-home", "A self-hosted vector store on MinIO and FAISS that speaks the Amazon S3 Vectors API."),
+    (f"{BASE}/pr-drift/", "pr-drift", "Scores how far a pull request departs from a repository\u2019s history, using compression."),
+    (f"{GITHUB}/codegraph-lsp", "codegraph-lsp", "Network analysis of a codebase, built from language server output."),
+]
 BOOKS = [
     ("data_structures", "data-structures", "Data Structures", "Data structures and distributed-systems algorithms, with systems built from them."),
     ("pythonings", "pythonings", "pythonings", "Rustlings-style exercises for advanced Python."),
@@ -31,11 +40,15 @@ BIO = [
 SECURITY = [
     (f"{BASE}/agent-security-architecture/ciso-summary/", "CISO summary", "AI agents in a fictional regulated lab company: decisions, risks and trade-offs on one page."),
     (f"{BASE}/agent-security-architecture/", "Agent security architecture", "Reference architecture, control mapping, risk assessment and roadmap. Study work."),
+    (f"{GITHUB}/gated", "gated", "Scans packages as they are installed and blocks those that break policy."),
 ]
 OTHER = [
     (f"{BASE}/claude-code-reality-check/", "Claude Code reality check", "Do popular Claude Code tips contradict each other? A Lean 4 check with an interactive dashboard."),
     (f"{BASE}/chess-endgames/", "chess-endgames", "How strong players scored in endgames, next to what the tablebase says."),
     (f"{BASE}/RSA/", "RSA padding demo", "Textbook RSA repeats itself and forges a signature; OAEP beside it. Rust, run in your browser."),
+    (f"{BASE}/no-sacred-cows/", "No sacred cows", "Philosophical arguments taken apart in Lean 4."),
+    (f"{BASE}/culinaria/", "Culinaria", "What sets cuisines apart, as a family tree built from their ingredients."),
+    (f"{GITHUB}/webapp-govsc", "webapp-govsc", "One SQLite-backed web app served from C, Go and CGI, benchmarked."),
 ]
 
 
@@ -67,6 +80,7 @@ books = "\n".join(tile(*b) for b in BOOKS)
 bio = rows(BIO)
 other = rows(OTHER)
 security = rows(SECURITY)
+more_tools = rows(MORE_TOOLS)
 
 page = f'''<!doctype html>
 <html lang="en">
@@ -139,6 +153,9 @@ page = f'''<!doctype html>
         <h2 id="tools-h">Tools</h2>
         <ul class="bento">
 {tools}
+        </ul>
+        <ul class="rows">
+{more_tools}
         </ul>
       </div>
     </section>
