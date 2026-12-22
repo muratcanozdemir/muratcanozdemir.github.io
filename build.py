@@ -155,6 +155,28 @@ ROLES = [
          "s3-vectors", "A text search that matches a cat sentence to a kitten query",
          [(f"{GH}/s3-vectors-at-home", "s3-vectors-at-home")]),
      ]),
+    ("software", "Software engineering",
+     "Larger codebases, with their size and how they are tested.",
+     "door-software", [
+        ("Can I build the systems I would otherwise only describe?",
+         "Implemented data structures and distributed-systems algorithms in Python, and systems built from them in Go, as a book with the code.",
+         "What you get",
+         "About 60,000 lines of code and 34,000 of tests: Raft, a SQL database, a message broker and more, with fuzzing and a linearizability checker.",
+         "data-structures", "The Data Structures book",
+         [(f"{BASE}/data_structures/", "Read the book"), (f"{GH}/data_structures", "Code")]),
+        ("How do I know an image algorithm gives the right answer?",
+         "Built morpha, a Python image-processing library with its hot loops in Rust, about 38,000 lines without tests.",
+         "What I found",
+         "Release 0.2.0 changed many outputs, and lists them as breaking changes. The tests check algorithms against brute-force versions of their definitions and compare with libraries such as scikit-image and SciPy.",
+         "morpha", "A short morpha example with component trees",
+         [(f"{BASE}/morpha/", "Documentation"), (f"{GH}/morpha", "Code")]),
+        ("Can a vendor platform be scripted without its heavy CLI?",
+         "Wrote a Go client library and command line tool for the MuleSoft Anypoint Platform, about 21,000 lines without tests.",
+         "What you get",
+         "A library that uses only the standard library, and a single binary for Linux, macOS and Windows with checksums and build provenance.",
+         "anypoint", "Go code that lists Anypoint environments",
+         [(f"{GH}/anypoint-go-client", "anypoint-go-client")]),
+     ]),
 ]
 
 
@@ -166,7 +188,7 @@ def picture(image, alt, root="../"):
 def page(path, title, description, main):
     root = "../" if path else ""
     nav = "".join(f'\n      <a class="pill__jump" href="{root}{p}/"{current}>{label}</a>'
-                  for p, label in (("security", "Security"), ("bioinformatics", "Bioinformatics"), ("infrastructure", "Infrastructure"), ("projects", "All projects"))
+                  for p, label in (("security", "Security"), ("bioinformatics", "Bioinformatics"), ("infrastructure", "Infrastructure"), ("software", "Software"), ("projects", "All projects"))
                   for current in [' aria-current="page"' if p == path else ""])
     url = f"{BASE}/{path}/" if path else f"{BASE}/"
     html = f'''<!doctype html>
@@ -199,7 +221,7 @@ def page(path, title, description, main):
   <footer class="foot">
     <div class="container">
       <p class="foot__name">Murat Can Ozdemir</p>
-      <p class="foot__links"><a href="{root}security/">Security</a> <a href="{root}bioinformatics/">Bioinformatics</a> <a href="{root}infrastructure/">Infrastructure</a> <a href="{root}projects/">All projects</a> <a href="{GITHUB}">GitHub</a></p>
+      <p class="foot__links"><a href="{root}security/">Security</a> <a href="{root}bioinformatics/">Bioinformatics</a> <a href="{root}infrastructure/">Infrastructure</a> <a href="{root}software/">Software</a> <a href="{root}projects/">All projects</a> <a href="{GITHUB}">GitHub</a></p>
     </div>
   </footer>
 </body>
@@ -217,13 +239,13 @@ def front():
             <h2><a href="{path}/">{escape(title)}</a></h2>
             <p class="tile__line">{escape(line)}</p>
           </li>'''
-        for anchor, (path, title, line, image, _) in zip(("security", "bio", "tools"), ROLES))
-    page("", "Murat Can Ozdemir: security, bioinformatics and infrastructure",
-         "AI security architecture, bioinformatics and infrastructure work by Murat Can Ozdemir.",
+        for anchor, (path, title, line, image, _) in zip(("security", "bio", "tools", "software"), ROLES))
+    page("", "Murat Can Ozdemir: security, bioinformatics, infrastructure and software",
+         "AI security architecture, bioinformatics, infrastructure and software work by Murat Can Ozdemir.",
          f'''    <section class="hero">
       <div class="container hero__in">
-        <h1>I secure AI and infrastructure for regulated science</h1>
-        <p class="lead">Security architecture, bioinformatics and platform engineering. Start with the question closest to yours.</p>
+        <h1>Working toward secure AI and infrastructure for regulated science</h1>
+        <p class="lead">Security architecture, bioinformatics, platform and software engineering. Start with the question closest to yours.</p>
       </div>
     </section>
 

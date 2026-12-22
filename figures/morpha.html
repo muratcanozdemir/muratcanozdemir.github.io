@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="figure.css">
+<div class="box"><pre>image = from_numpy(pixels)   # two squares, one hole
+
+tree = TreeOfShapes.invoke(image)
+large = tree.reconstruct(tree.area() >= 20)
+labels = AlphaTree.invoke(image).cut(0)</pre></div>
+<div class="arrow">↓</div>
+<div class="row"><div class="box llm">Small shapes removed, large ones kept</div><div class="box llm">4 flat zones labelled</div></div>
+<div class="note">The component tree example from the README.</div>
