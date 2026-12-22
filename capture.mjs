@@ -7,7 +7,7 @@ import { join } from "node:path";
 const [out, only] = process.argv.slice(2);
 const sites = [["lattice"], ["Terraform-visualizer", "terraform-visualizer", "document.getElementById('status').textContent.startsWith('Choose')"],
   ["cert-checker"], ["grease"], ["notecast-py"], ["data_structures", "data-structures"], ["pythonings"],
-  ["Python-Data-Science", "python-data-science"], ["white-hacker-tools"],
+  ["Python-Data-Science", "python-data-science"], ["white-hacker-tools"], ["waveguide"],
   ["cell-sift", "cell-sift", "document.querySelector('#map')?.width > 300 && !!document.querySelector('#mapKey span')", ["#mapKey span", "#map"]]];
 const profile = mkdtempSync(join(tmpdir(), "shots-"));
 const chrome = spawn("google-chrome", ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--remote-debugging-port=0", "--user-data-dir=" + profile, "about:blank"], { stdio: "ignore" });
