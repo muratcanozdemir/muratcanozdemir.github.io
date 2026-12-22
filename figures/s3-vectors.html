@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="figure.css">
+<div class="box"><pre>POST /upload/bulk
+  "cat":    "a cat sat on the mat"
+  "rocket": "rocket engine thrust"
+
+POST /search
+  {"query": "kitten on a rug", "top_k": 1}</pre></div>
+<div class="arrow">↓</div>
+<div class="box llm"><pre>{"matches": ["cat"], ... "score": 0.6022}</pre></div>
+<div class="note">The quick start from the README.</div>

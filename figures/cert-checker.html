@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="figure.css">
+<div class="box"><pre>$ cert-checker github.com google.com
+
+github.com: <span class="bad">AFFECTED</span>
+ [tls12-ecdsa] <span class="bad">AFFECTED</span>
+   leaf         ECDSA P-256
+   intermediate ECDSA P-256  <span class="bad">&lt;-- P-256 CA</span>
+   root         ECDSA P-384
+ [tls12-rsa]   <span class="good">NOT_AFFECTED</span>
+
+google.com: <span class="good">NOT_AFFECTED</span></pre></div>
+<div class="note">Trimmed output from a run on 22 December 2026.</div>

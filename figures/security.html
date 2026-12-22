@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="figure.css">
+<div class="box">Users and approvers<div class="note">through the application layer and identity provider</div></div>
+<div class="arrow">↓</div>
+<div class="zone zone--untrusted"><p>Agent zone: untrusted</p><div class="box">Agent runtime<div class="note">no internet egress</div></div></div>
+<div class="arrow">↓ every model and tool call</div>
+<div class="zone"><p>Control zone</p>
+<div class="row"><div class="box">Model and guardrails</div><div class="box">Tool gateway and policy</div></div>
+<div class="box">A person approves every write</div></div>
+<div class="arrow">↓</div>
+<div class="zone"><p>Data zone</p><div class="row"><div class="box">Business and lab systems</div><div class="box">GxP records<div class="note">read and draft only</div></div></div></div>
+<div class="note">Calls are logged to a locked archive. A design, not a built system.</div>

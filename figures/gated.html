@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="figure.css">
+<div class="box">pip, npm, go … downloads a package</div><div class="arrow">↓</div>
+<div class="box llm"><b>gated</b>: SBOM, vulnerability scan, policy</div><div class="arrow">↓ allow or deny</div>
+<div class="row"><div class="box"><b class="good">fanotify</b><div class="note">needs privileges. The process is held until the verdict.</div></div><div class="box"><b class="bad">quarantine</b><div class="note">no privileges. It races the package manager, and can lose.</div></div></div>

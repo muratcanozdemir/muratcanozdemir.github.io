@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bioinformatics: Murat Can Ozdemir</title>
+  <meta name="description" content="Questions asked of public data, with the results and their limits.">
+  <meta property="og:title" content="Bioinformatics: Murat Can Ozdemir">
+  <meta property="og:description" content="Questions asked of public data, with the results and their limits.">
+  <meta property="og:url" content="https://muratcanozdemir.github.io/bioinformatics/">
+  <link rel="canonical" href="https://muratcanozdemir.github.io/bioinformatics/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="pill" aria-label="Site">
+      <a class="pill__name" href="../">Murat Can Ozdemir</a>
+      <a class="pill__jump" href="../security/">Security</a>
+      <a class="pill__jump" href="../bioinformatics/" aria-current="page">Bioinformatics</a>
+      <a class="pill__jump" href="../infrastructure/">Infrastructure</a>
+      <a class="pill__jump" href="../projects/">All projects</a>
+      <a href="https://github.com/muratcanozdemir">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section section--first">
+      <div class="container">
+        <h1>Bioinformatics</h1>
+        <p class="lead intro">Questions asked of public data, with the results and their limits.</p>
+        <article class="case">
+          <a href="../images/cell-sift.webp"><img class="art" src="../images/cell-sift.webp" alt="Map of single cells: cells carrying a pair of proteins form separate islands" loading="lazy"></a>
+          <div class="case__text">
+            <h2>Which flow cytometry barcodes stay distinct?</h2>
+            <p><b>What I did.</b> Treated published barcodes as vectors, and tested on measured and simulated cells which can be told apart.</p>
+            <p><b>What I found.</b> The 61 measured protein pairs separate well, with mean recall 0.986. Simulation is not enough on its own: it predicted 0.99 recall for one pair that a two-protein fit reads at 0.16 on real cells. Exploratory, not peer reviewed.</p>
+            <p class="row__links"><a href="https://muratcanozdemir.github.io/cell-sift/">cell-sift dashboard</a> <a href="https://github.com/muratcanozdemir/cell-sift">Code and report</a></p>
+          </div>
+        </article>
+        <article class="case">
+          <a href="../images/assay.webp"><img class="art" src="../images/assay.webp" alt="24 of 27 aggregates replicate, 3 do not" loading="lazy"></a>
+          <div class="case__text">
+            <h2>Does a pre-trained biological model beat a simple baseline?</h2>
+            <p><b>What I did.</b> Built assay, and began by re-analysing the tables published in the CellGemma technical report.</p>
+            <p><b>What I found.</b> 24 of 27 stated aggregates replicate; 3 do not, and one of those reverses a comparison. The model’s mean beats the mean-shift baseline in all 32 settings, with separated 95% intervals in 23.</p>
+            <p class="row__links"><a href="https://github.com/muratcanozdemir/assay">assay</a></p>
+          </div>
+        </article>
+        <article class="case">
+          <a href="../images/somabench.svg"><img class="art" src="../images/somabench.svg" alt="Recall and precision against tumour read depth" loading="lazy"></a>
+          <div class="case__text">
+            <h2>How do somatic variant callers degrade as purity and depth fall?</h2>
+            <p><b>What I did.</b> Built a Nextflow pipeline and scored Mutect2 and Strelka2 against public truth sets.</p>
+            <p><b>What I found.</b> SNV recall follows tumour read depth. On HG008, Strelka2 recalls more and Mutect2 is more precise; on trio mixtures, Mutect2 does better at low purity. One chromosome only, research use only.</p>
+            <p class="row__links"><a href="https://github.com/muratcanozdemir/somabench">somabench</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container">
+      <p class="foot__name">Murat Can Ozdemir</p>
+      <p class="foot__links"><a href="../security/">Security</a> <a href="../bioinformatics/">Bioinformatics</a> <a href="../infrastructure/">Infrastructure</a> <a href="../projects/">All projects</a> <a href="https://github.com/muratcanozdemir">GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>
