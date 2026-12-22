@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="figure.css">
+<div class="box"><pre>resource "sonarqube_qualitygate" "strict" {
+  name = "Strict"
+
+  condition {
+    metric    = "new_coverage"
+    op        = "LT"
+    threshold = "80"
+  }
+}</pre></div>
+<div class="row"><div class="box"><b>526</b><div class="note">ShellCheck rules</div></div><div class="box"><b>13</b><div class="note">CI pipeline rules</div></div></div>

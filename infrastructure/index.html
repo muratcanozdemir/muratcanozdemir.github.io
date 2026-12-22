@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infrastructure and platforms: Murat Can Ozdemir</title>
+  <meta name="description" content="Tools you can install, for Terraform, SonarQube and vector search.">
+  <meta property="og:title" content="Infrastructure and platforms: Murat Can Ozdemir">
+  <meta property="og:description" content="Tools you can install, for Terraform, SonarQube and vector search.">
+  <meta property="og:url" content="https://muratcanozdemir.github.io/infrastructure/">
+  <link rel="canonical" href="https://muratcanozdemir.github.io/infrastructure/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="pill" aria-label="Site">
+      <a class="pill__name" href="../">Murat Can Ozdemir</a>
+      <a class="pill__jump" href="../security/">Security</a>
+      <a class="pill__jump" href="../bioinformatics/">Bioinformatics</a>
+      <a class="pill__jump" href="../infrastructure/" aria-current="page">Infrastructure</a>
+      <a class="pill__jump" href="../projects/">All projects</a>
+      <a href="https://github.com/muratcanozdemir">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section section--first">
+      <div class="container">
+        <h1>Infrastructure and platforms</h1>
+        <p class="lead intro">Tools you can install, for Terraform, SonarQube and vector search.</p>
+        <article class="case">
+          <a href="../images/terraform-visualizer.webp"><img class="art" src="../images/terraform-visualizer.webp" alt="Map of the modules in a Terraform state and their dependencies" loading="lazy"></a>
+          <div class="case__text">
+            <h2>What is in this Terraform state, and what is about to change?</h2>
+            <p><b>What I did.</b> Built a viewer that runs in the browser; files are not uploaded.</p>
+            <p><b>What you get.</b> Module maps, comparison of two states or a plan with risk flags and blast radius, and a drift check for CI. Install with uvx terraform-state-visualizer.</p>
+            <p class="row__links"><a href="https://muratcanozdemir.github.io/Terraform-visualizer/">Open the app</a></p>
+          </div>
+        </article>
+        <article class="case">
+          <a href="../images/sonarqube.webp"><img class="art" src="../images/sonarqube.webp" alt="A quality gate written in Terraform" loading="lazy"></a>
+          <div class="case__text">
+            <h2>Can SonarQube be managed as code, down to the pipelines?</h2>
+            <p><b>What I did.</b> Built a Terraform provider, a Go client and CLI, and an analysis plugin.</p>
+            <p><b>What you get.</b> The provider is in the Terraform Registry, with a migration guide from jdamata/sonarqube. The plugin adds ShellCheck and pipeline security rules to Community Build.</p>
+            <p class="row__links"><a href="https://registry.terraform.io/providers/muratcanozdemir/sonarqube/latest">Provider</a> <a href="https://github.com/muratcanozdemir/sonarqube-go-client">Go client</a> <a href="https://github.com/muratcanozdemir/sonar-shell-ci-plugin">Plugin</a></p>
+          </div>
+        </article>
+        <article class="case">
+          <a href="../images/s3-vectors.webp"><img class="art" src="../images/s3-vectors.webp" alt="A text search that matches a cat sentence to a kitten query" loading="lazy"></a>
+          <div class="case__text">
+            <h2>Can I use the S3 Vectors API without AWS?</h2>
+            <p><b>What I did.</b> Built a self-hosted vector store on MinIO and FAISS that speaks that API.</p>
+            <p><b>What you get.</b> Search by meaning, keyword or both, from the AWS SDKs or a text API. Install with pip install s3-vectors-at-home.</p>
+            <p class="row__links"><a href="https://github.com/muratcanozdemir/s3-vectors-at-home">s3-vectors-at-home</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container">
+      <p class="foot__name">Murat Can Ozdemir</p>
+      <p class="foot__links"><a href="../security/">Security</a> <a href="../bioinformatics/">Bioinformatics</a> <a href="../infrastructure/">Infrastructure</a> <a href="../projects/">All projects</a> <a href="https://github.com/muratcanozdemir">GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>

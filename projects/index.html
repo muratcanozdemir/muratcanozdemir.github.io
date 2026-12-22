@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All projects: Murat Can Ozdemir</title>
+  <meta name="description" content="Every project by Murat Can Ozdemir, by subject.">
+  <meta property="og:title" content="All projects: Murat Can Ozdemir">
+  <meta property="og:description" content="Every project by Murat Can Ozdemir, by subject.">
+  <meta property="og:url" content="https://muratcanozdemir.github.io/projects/">
+  <link rel="canonical" href="https://muratcanozdemir.github.io/projects/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="pill" aria-label="Site">
+      <a class="pill__name" href="../">Murat Can Ozdemir</a>
+      <a class="pill__jump" href="../security/">Security</a>
+      <a class="pill__jump" href="../bioinformatics/">Bioinformatics</a>
+      <a class="pill__jump" href="../infrastructure/">Infrastructure</a>
+      <a class="pill__jump" href="../projects/" aria-current="page">All projects</a>
+      <a href="https://github.com/muratcanozdemir">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section section--first">
+      <div class="container">
+        <h1>All projects</h1>
+      </div>
+    </section>
+
+    <section class="section" id="security" aria-labelledby="security-h">
+      <div class="container">
+        <h2 id="security-h">Security and architecture</h2>
+        <div class="split">
+          <figure class="showcase">
+            <a href="https://muratcanozdemir.github.io/agent-security-architecture/"><img class="figure-plot" src="../images/security.webp" width="1104" height="1152" alt="Three zones: an untrusted agent runtime, a control zone with guardrails, a tool gateway and human approval, and a data zone with business systems and regulated records"></a>
+            <figcaption>
+              <h3><a href="https://muratcanozdemir.github.io/agent-security-architecture/">Where the controls sit</a></h3>
+              <p>Outside the agent, where a prompt cannot change them. A design for a fictional company.</p>
+            </figcaption>
+          </figure>
+          <ul class="rows">
+          <li class="row">
+            <h3><a href="https://muratcanozdemir.github.io/agent-security-architecture/ciso-summary/">CISO summary</a></h3>
+            <p class="tile__line">AI agents in a fictional regulated lab company: decisions, risks and trade-offs on one page.</p>
+          </li>
+          <li class="row">
+            <h3><a href="https://muratcanozdemir.github.io/agent-security-architecture/">Agent security architecture</a></h3>
+            <p class="tile__line">Reference architecture, control mapping, risk assessment and roadmap. Study work.</p>
+          </li>
+          <li class="row">
+            <h3><a href="https://github.com/muratcanozdemir/gated">gated</a></h3>
+            <p class="tile__line">Scans packages as they are installed and blocks those that break policy.</p>
+          </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="bio" aria-labelledby="bio-h">
+      <div class="container">
+        <h2 id="bio-h">Bioinformatics</h2>
+        <div class="split">
+          <figure class="showcase">
+            <a href="https://muratcanozdemir.github.io/cell-sift/"><img class="figure-plot" src="../images/cell-sift.webp" width="1104" height="1152" alt="Map of single cells as a neural network sees them: cells carrying a pair of proteins form separate islands, with many three-protein cells scattered between"></a>
+            <figcaption>
+              <h3><a href="https://muratcanozdemir.github.io/cell-sift/">cell-sift</a></h3>
+              <p>Which flow cytometry barcodes stay distinct, and which get confused. Exploratory, on public data.</p>
+            </figcaption>
+          </figure>
+          <ul class="rows">
+          <li class="row">
+            <h3><a href="https://github.com/muratcanozdemir/assay">assay</a></h3>
+            <p class="tile__line">Tests whether a pre-trained biological model beats a tuned baseline on identical splits.</p>
+          </li>
+          <li class="row">
+            <h3><a href="https://github.com/muratcanozdemir/somabench">somabench</a></h3>
+            <p class="tile__line">How two somatic variant callers degrade as tumour purity and depth fall. Early, research use only.</p>
+          </li>
+          <li class="row">
+            <h3><a href="https://muratcanozdemir.github.io/nf-doctor/">nf-doctor</a></h3>
+            <p class="tile__line">Checks a Slurm site before a Nextflow run, and explains failures after one.</p>
+          </li>
+          <li class="row">
+            <h3><a href="https://muratcanozdemir.github.io/morpha/">morpha</a></h3>
+            <p class="tile__line">Mathematical morphology and component trees for images, in Python with Rust hot loops.</p>
+          </li>
+          <li class="row">
+            <h3><a href="https://github.com/muratcanozdemir/advanced-nn">advanced-nn</a></h3>
+            <p class="tile__line">Feed-forward and attention layers as one similarity-weighted memory read.</p>
+          </li>
+          <li class="row">
+            <h3><a href="https://github.com/muratcanozdemir/mlops-demo">mlops-demo</a></h3>
+            <p class="tile__line">A local, closed MLOps loop with DVC, Nextflow, MLflow and Grafana.</p>
+          </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tools" aria-labelledby="tools-h">
+      <div class="container">
+        <h2 id="tools-h">Tools</h2>
+        <ul class="bento">
+        <li class="tile tile--lead">
+          <img class="shot" src="../images/terraform-visualizer.webp" width="1280" height="800" alt="" loading="lazy">
+          <h3><a href="https://muratcanozdemir.github.io/Terraform-visualizer/">Terraform State Visualizer</a></h3>
+          <p class="tile__line">State, diffs and plans, viewed in your browser.</p>
+        </li>
+        <li class="tile tile--side">
+          <img class="shot" src="../images/lattice.webp" width="1280" height="800" alt="" loading="lazy">
+          <h3><a href="https://muratcanozdemir.github.io/lattice/">lattice</a></h3>
+          <p class="tile__line">Semantic dataframe operations over Polars, as a library.</p>
+        </li>
+        <li class="tile ">
+          <img class="shot" src="../images/cert-checker.webp" width="1280" height="800" alt="" loading="lazy">
+          <h3><a href="https://muratcanozdemir.github.io/cert-checker/">cert-checker</a></h3>
+          <p class="tile__line">Finds TLS hosts affected by Chrome’s planned distrust of P-256 CA keys.</p>
+        </li>
+        <li class="tile ">
+          <img class="shot" src="../images/grease.webp" width="1280" height="800" alt="" loading="lazy">
+          <h3><a href="https://muratcanozdemir.github.io/grease/">grease</a></h3>
+          <p class="tile__line">Drafts outreach emails from a job posting. You send them.</p>
+        </li>
+        <li class="tile ">
+          <img class="shot" src="../images/notecast-py.webp" width="1280" height="800" alt="" loading="lazy">
+          <h3><a href="https://muratcanozdemir.github.io/notecast-py/">notecast</a></h3>
+          <p class="tile__line">Turns a folder of notes into a knowledge graph with a local model.</p>
+        </li>
+        </ul>
+        <ul class="rows">
+          <li class="row row--group">
+            <h3>SonarQube tooling</h3>
+            <div><p class="tile__line">A Terraform provider, a Go client and CLI, and a plugin that checks shell scripts and CI pipelines.</p><p class="row__links"><a href="https://github.com/muratcanozdemir/terraform-provider-sonarqube">Terraform provider</a> <a href="https://github.com/muratcanozdemir/sonarqube-go-client">Go client</a> <a href="https://github.com/muratcanozdemir/sonar-shell-ci-plugin">Shell and CI plugin</a></p></div>
+          </li>
+          <li class="row">
+            <h3><a href="https://github.com/muratcanozdemir/anypoint-go-client">anypoint-go-client</a></h3>
+            <p class="tile__line">A Go library and single-binary CLI for the MuleSoft Anypoint Platform.</p>
+          </li>
+          <li class="row">
+            <h3><a href="https://github.com/muratcanozdemir/s3-vectors-at-home">s3-vectors-at-home</a></h3>
+            <p class="tile__line">A self-hosted vector store on MinIO and FAISS that speaks the Amazon S3 Vectors API.</p>
+          </li>
+          <li class="row">
+            <h3><a href="https://muratcanozdemir.github.io/pr-drift/">pr-drift</a></h3>
+            <p class="tile__line">Scores how far a pull request departs from a repository’s history, using compression.</p>
+          </li>
+          <li class="row">
+            <h3><a href="https://github.com/muratcanozdemir/codegraph-lsp">codegraph-lsp</a></h3>
+            <p class="tile__line">Network analysis of a codebase, built from language server output.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section band" id="books" aria-labelledby="books-h">
+      <div class="container">
+        <h2 id="books-h">Books and references</h2>
+        <ul class="pairs">
+        <li class="tile ">
+          <img class="shot" src="../images/data-structures.webp" width="1280" height="800" alt="" loading="lazy">
+          <h3><a href="https://muratcanozdemir.github.io/data_structures/">Data Structures</a></h3>
+          <p class="tile__line">Data structures and distributed-systems algorithms, with systems built from them.</p>
+        </li>
+        <li class="tile ">
+          <img class="shot" src="../images/pythonings.webp" width="1280" height="800" alt="" loading="lazy">
+          <h3><a href="https://muratcanozdemir.github.io/pythonings/">pythonings</a></h3>
+          <p class="tile__line">Rustlings-style exercises for advanced Python.</p>
+        </li>
+        <li class="tile ">
+          <img class="shot" src="../images/python-data-science.webp" width="1280" height="800" alt="" loading="lazy">
+          <h3><a href="https://muratcanozdemir.github.io/Python-Data-Science/">Python Data Science</a></h3>
+          <p class="tile__line">Machine-learning projects from 2019, revised for current libraries.</p>
+        </li>
+        <li class="tile ">
+          <img class="shot" src="../images/white-hacker-tools.webp" width="1280" height="800" alt="" loading="lazy">
+          <h3><a href="https://muratcanozdemir.github.io/white-hacker-tools/">ops://cheatsheets</a></h3>
+          <p class="tile__line">Command references for security, infrastructure and platform work.</p>
+        </li>
+        <li class="tile ">
+          <img class="shot" src="../images/waveguide.webp" width="1280" height="800" alt="" loading="lazy">
+          <h3><a href="https://muratcanozdemir.github.io/waveguide/">waveguide</a></h3>
+          <p class="tile__line">Signals and wireless communications, as a book with demos that run in your browser.</p>
+        </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="other" aria-labelledby="other-h">
+      <div class="container">
+        <h2 id="other-h">Other research and experiments</h2>
+        <ul class="rows">
+          <li class="row">
+            <h3><a href="https://muratcanozdemir.github.io/claude-code-reality-check/">Claude Code reality check</a></h3>
+            <p class="tile__line">Do popular Claude Code tips contradict each other? A Lean 4 check with an interactive dashboard.</p>
+          </li>
+          <li class="row">
+            <h3><a href="https://muratcanozdemir.github.io/chess-endgames/">chess-endgames</a></h3>
+            <p class="tile__line">How strong players scored in endgames, next to what the tablebase says.</p>
+          </li>
+          <li class="row">
+            <h3><a href="https://muratcanozdemir.github.io/RSA/">RSA padding demo</a></h3>
+            <p class="tile__line">Textbook RSA repeats itself and forges a signature; OAEP beside it. Rust, run in your browser.</p>
+          </li>
+          <li class="row">
+            <h3><a href="https://muratcanozdemir.github.io/no-sacred-cows/">No sacred cows</a></h3>
+            <p class="tile__line">Philosophical arguments taken apart in Lean 4.</p>
+          </li>
+          <li class="row">
+            <h3><a href="https://muratcanozdemir.github.io/culinaria/">Culinaria</a></h3>
+            <p class="tile__line">What sets cuisines apart, as a family tree built from their ingredients.</p>
+          </li>
+          <li class="row">
+            <h3><a href="https://github.com/muratcanozdemir/webapp-govsc">webapp-govsc</a></h3>
+            <p class="tile__line">One SQLite-backed web app served from C, Go and CGI, benchmarked.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container">
+      <p class="foot__name">Murat Can Ozdemir</p>
+      <p class="foot__links"><a href="../security/">Security</a> <a href="../bioinformatics/">Bioinformatics</a> <a href="../infrastructure/">Infrastructure</a> <a href="../projects/">All projects</a> <a href="https://github.com/muratcanozdemir">GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>

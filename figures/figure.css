@@ -1,0 +1,15 @@
+@import url("../theme/v1/tokens.css");
+@import url("../theme/v1/fonts.css");
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+body { display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 20px; background: var(--color-paper); color: var(--color-ink); font: 19px/1.35 var(--font-body); }
+pre { font: 16px/1.5 var(--font-outlier); white-space: pre; }
+.box { border: 1.5px solid var(--color-rule-2); border-radius: var(--radius-card); padding: 8px 14px; background: white; }
+.llm { border-color: var(--color-accent); background: var(--color-accent-wash); }
+.row { display: flex; gap: 10px; align-items: stretch; } .row > * { flex: 1; }
+.arrow { text-align: center; color: var(--color-muted); line-height: 1; }
+.note { font-size: 15px; color: var(--color-muted); }
+.zone { border: 1.5px dashed var(--color-rule-2); border-radius: var(--radius-card); padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 8px; }
+.zone > p { font: 600 14px var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-muted); }
+.zone--untrusted { border-color: var(--color-error); } .zone--untrusted > p { color: var(--color-error); }
+.bad { color: var(--color-error); font-weight: 600; } .good { color: var(--color-success); font-weight: 600; }

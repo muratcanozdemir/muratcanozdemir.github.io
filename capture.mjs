@@ -1,12 +1,14 @@
 // usage: node capture.mjs <out-dir> [name]   Screenshots each project site (or one) at 1280x800 as WebP.
 // An entry with a selector list is cropped to those elements instead.
+// Entries under figures/ are drawn from local files at their own size, doubled for sharpness.
 import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 const [out, only] = process.argv.slice(2);
-const sites = [["lattice"], ["Terraform-visualizer", "terraform-visualizer", "document.getElementById('status').textContent.startsWith('Choose')"],
-  ["cert-checker"], ["grease"], ["notecast-py"], ["data_structures", "data-structures"], ["pythonings"],
+const sites = [...["lattice", "cert-checker", "grease", "notecast-py", "gated", "assay", "s3-vectors", "sonarqube", "door-security"].map((n) => [`figures/${n}.html`, n, "true", null, [640, 400]]),
+  ["figures/security.html", "security", "true", null, [552, 576]],
+  ["data_structures", "data-structures"], ["pythonings"],
   ["Python-Data-Science", "python-data-science"], ["white-hacker-tools"], ["waveguide"],
   ["cell-sift", "cell-sift", "document.querySelector('#map')?.width > 300 && !!document.querySelector('#mapKey span')", ["#mapKey span", "#map"]]];
 const profile = mkdtempSync(join(tmpdir(), "shots-"));
@@ -15,7 +17,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let port;
 for (let i = 0; i < 100 && !port; i++) { await sleep(100); try { port = readFileSync(join(profile, "DevToolsActivePort"), "utf8").split("\n")[0]; } catch {} }
 try {
-  for (const [path, name = path, ready = "true", crop] of sites.filter(([p, n = p]) => !only || n === only)) {
+  for (const [path, name = path, ready = "true", crop, size] of sites.filter(([p, n = p]) => !only || n === only)) {
     const target = await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`, { method: "PUT" })).json();
     const ws = new WebSocket(target.webSocketDebuggerUrl);
     await new Promise((r) => (ws.onopen = r));
@@ -23,8 +25,8 @@ try {
     ws.onmessage = (e) => { const m = JSON.parse(e.data); waiting.get(m.id)?.(m.result); };
     const send = (method, params = {}) => new Promise((r) => { waiting.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
     const js = async (expression) => (await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true }))?.result?.value;
-    await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
-    await send("Page.navigate", { url: `https://muratcanozdemir.github.io/${path}/` });
+    await send("Emulation.setDeviceMetricsOverride", { width: size?.[0] ?? 1280, height: size?.[1] ?? 800, deviceScaleFactor: size ? 2 : 1, mobile: false });
+    await send("Page.navigate", { url: size ? new URL(path, import.meta.url).href : `https://muratcanozdemir.github.io/${path}/` });
     let ok = false;
     for (let i = 0; i < 240 && !ok; i++) { await sleep(500); ok = await js(`document.readyState === 'complete' && !!document.querySelector('body') && (${ready})`); }
     await js("document.fonts.ready.then(() => true)");

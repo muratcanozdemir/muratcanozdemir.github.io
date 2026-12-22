@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes index.html from the project list below. Run: python3 build.py"""
+"""Writes the front page, the three role pages and the list of all projects. Run: python3 build.py"""
 from html import escape
 from pathlib import Path
 
@@ -8,22 +8,21 @@ GITHUB = "https://github.com/muratcanozdemir"
 
 # (path of the Pages site, screenshot, title, one line, tile class)
 TOOLS = [
-    ("lattice", "lattice", "lattice", "Semantic dataframe operations over Polars, as a library.", "tile--lead"),
-    ("Terraform-visualizer", "terraform-visualizer", "Terraform State Visualizer", "State, diffs and plans, viewed in your browser.", "tile--side"),
+    ("Terraform-visualizer", "terraform-visualizer", "Terraform State Visualizer", "State, diffs and plans, viewed in your browser.", "tile--lead"),
+    ("lattice", "lattice", "lattice", "Semantic dataframe operations over Polars, as a library.", "tile--side"),
     ("cert-checker", "cert-checker", "cert-checker", "Finds TLS hosts affected by Chrome\u2019s planned distrust of P-256 CA keys.", ""),
     ("grease", "grease", "grease", "Drafts outreach emails from a job posting. You send them.", ""),
     ("notecast-py", "notecast-py", "notecast", "Turns a folder of notes into a knowledge graph with a local model.", ""),
 ]
+# One row, several repositories: (title, one line, [(repository, link text)])
+SONARQUBE = ("SonarQube tooling", "A Terraform provider, a Go client and CLI, and a plugin that checks shell scripts and CI pipelines.",
+             [("terraform-provider-sonarqube", "Terraform provider"), ("sonarqube-go-client", "Go client"), ("sonar-shell-ci-plugin", "Shell and CI plugin")])
 # Text rows under the Tools tiles
 MORE_TOOLS = [
-    (f"{GITHUB}/terraform-provider-sonarqube", "terraform-provider-sonarqube", "Manages SonarQube projects, quality gates, permissions and more with Terraform."),
-    (f"{GITHUB}/sonarqube-go-client", "sonarqube-go-client", "A Go client and CLI for the SonarQube Server web APIs."),
-    (f"{GITHUB}/sonar-shell-ci-plugin", "sonar-shell-ci-plugin", "SonarQube rules for shell scripts and CI pipelines, built on ShellCheck."),
     (f"{GITHUB}/anypoint-go-client", "anypoint-go-client", "A Go library and single-binary CLI for the MuleSoft Anypoint Platform."),
     (f"{GITHUB}/s3-vectors-at-home", "s3-vectors-at-home", "A self-hosted vector store on MinIO and FAISS that speaks the Amazon S3 Vectors API."),
     (f"{BASE}/pr-drift/", "pr-drift", "Scores how far a pull request departs from a repository\u2019s history, using compression."),
     (f"{GITHUB}/codegraph-lsp", "codegraph-lsp", "Network analysis of a codebase, built from language server output."),
-    (f"{BASE}/morpha/", "morpha", "Mathematical morphology and component trees for images, in Python with Rust hot loops."),
 ]
 BOOKS = [
     ("data_structures", "data-structures", "Data Structures", "Data structures and distributed-systems algorithms, with systems built from them."),
@@ -37,6 +36,7 @@ BIO = [
     (f"{GITHUB}/assay", "assay", "Tests whether a pre-trained biological model beats a tuned baseline on identical splits."),
     (f"{GITHUB}/somabench", "somabench", "How two somatic variant callers degrade as tumour purity and depth fall. Early, research use only."),
     (f"{BASE}/nf-doctor/", "nf-doctor", "Checks a Slurm site before a Nextflow run, and explains failures after one."),
+    (f"{BASE}/morpha/", "morpha", "Mathematical morphology and component trees for images, in Python with Rust hot loops."),
     (f"{GITHUB}/advanced-nn", "advanced-nn", "Feed-forward and attention layers as one similarity-weighted memory read."),
     (f"{GITHUB}/mlops-demo", "mlops-demo", "A local, closed MLOps loop with DVC, Nextflow, MLflow and Grafana."),
 ]
@@ -57,7 +57,15 @@ OTHER = [
 
 def shot(image, eager=False):
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    return f'<img class="shot" src="images/{image}.webp" width="1280" height="800" alt="" {load}>'
+    return f'<img class="shot" src="../images/{image}.webp" width="1280" height="800" alt="" {load}>'
+
+
+def group(title, line, repos):
+    links = " ".join(f'<a href="{GITHUB}/{repo}">{escape(text)}</a>' for repo, text in repos)
+    return f'''          <li class="row row--group">
+            <h3>{escape(title)}</h3>
+            <div><p class="tile__line">{escape(line)}</p><p class="row__links">{links}</p></div>
+          </li>'''
 
 
 def tile(path, image, title, line, extra="", eager=False):
@@ -78,58 +86,213 @@ def rows(items):
     )
 
 
-tools = "\n".join(tile(*t) for t in TOOLS)
-books = "\n".join(tile(*b) for b in BOOKS)
-bio = rows(BIO)
-other = rows(OTHER)
-security = rows(SECURITY)
-more_tools = rows(MORE_TOOLS)
+GH = GITHUB
+# The role pages. Each case: (question, what was done, label, result, image, image description, [(url, link text)])
+ROLES = [
+    ("security", "Security and architecture",
+     "Decisions, trade-offs and controls, and what each one does not cover.",
+     "door-security", [
+        ("Can a regulated lab let AI agents act in its systems?",
+         "Wrote a reference architecture, risk assessment and CISO summary for a fictional life sciences company.",
+         "What I concluded",
+         "Yes, through one controlled route, with a person approving every change and no direct writes to regulated records. Prompt injection can be contained but not removed. A wrong agent draft approved into a regulated record stays above risk appetite, so that use waits for further controls. This is a design, not a built system.",
+         "security", "Trust zones: an untrusted agent runtime, a control zone and a data zone",
+         [(f"{BASE}/agent-security-architecture/ciso-summary/", "CISO summary"), (f"{BASE}/agent-security-architecture/", "Architecture")]),
+        ("Can a bad package be stopped as it is installed?",
+         "Built gated, a daemon that scans what package managers download and applies policy to it.",
+         "What I found",
+         "It depends on privilege. With kernel permission events the installer is held until the verdict. Without them gated races the package manager and can lose, and it then says so in the installer\u2019s own output.",
+         "gated", "A download is scanned and allowed or denied, in one of two modes",
+         [(f"{GH}/gated", "gated")]),
+        ("Will Chrome\u2019s P-256 change affect my TLS hosts?",
+         "Built cert-checker, which follows every certificate path to a root in the Chrome Root Store.",
+         "What I found",
+         "On 22 December 2026, github.com served an ECDSA chain through a P-256 intermediate, which is affected, and an RSA chain, which is not. google.com was not affected. Chrome intends to apply the change from 15 March 2027.",
+         "cert-checker", "cert-checker output for github.com and google.com",
+         [(f"{BASE}/cert-checker/", "cert-checker")]),
+     ]),
+    ("bioinformatics", "Bioinformatics",
+     "Questions asked of public data, with the results and their limits.",
+     "cell-sift", [
+        ("Which flow cytometry barcodes stay distinct?",
+         "Treated published barcodes as vectors, and tested on measured and simulated cells which can be told apart.",
+         "What I found",
+         "The 61 measured protein pairs separate well, with mean recall 0.986. Simulation is not enough on its own: it predicted 0.99 recall for one pair that a two-protein fit reads at 0.16 on real cells. Exploratory, not peer reviewed.",
+         "cell-sift", "Map of single cells: cells carrying a pair of proteins form separate islands",
+         [(f"{BASE}/cell-sift/", "cell-sift dashboard"), (f"{GH}/cell-sift", "Code and report")]),
+        ("Does a pre-trained biological model beat a simple baseline?",
+         "Built assay, and began by re-analysing the tables published in the CellGemma technical report.",
+         "What I found",
+         "24 of 27 stated aggregates replicate; 3 do not, and one of those reverses a comparison. The model\u2019s mean beats the mean-shift baseline in all 32 settings, with separated 95% intervals in 23.",
+         "assay", "24 of 27 aggregates replicate, 3 do not",
+         [(f"{GH}/assay", "assay")]),
+        ("How do somatic variant callers degrade as purity and depth fall?",
+         "Built a Nextflow pipeline and scored Mutect2 and Strelka2 against public truth sets.",
+         "What I found",
+         "SNV recall follows tumour read depth. On HG008, Strelka2 recalls more and Mutect2 is more precise; on trio mixtures, Mutect2 does better at low purity. One chromosome only, research use only.",
+         "somabench.svg", "Recall and precision against tumour read depth",
+         [(f"{GH}/somabench", "somabench")]),
+     ]),
+    ("infrastructure", "Infrastructure and platforms",
+     "Tools you can install, for Terraform, SonarQube and vector search.",
+     "door-infrastructure", [
+        ("What is in this Terraform state, and what is about to change?",
+         "Built a viewer that runs in the browser; files are not uploaded.",
+         "What you get",
+         "Module maps, comparison of two states or a plan with risk flags and blast radius, and a drift check for CI. Install with uvx terraform-state-visualizer.",
+         "terraform-visualizer", "Map of the modules in a Terraform state and their dependencies",
+         [(f"{BASE}/Terraform-visualizer/", "Open the app")]),
+        ("Can SonarQube be managed as code, down to the pipelines?",
+         "Built a Terraform provider, a Go client and CLI, and an analysis plugin.",
+         "What you get",
+         "The provider is in the Terraform Registry, with a migration guide from jdamata/sonarqube. The plugin adds ShellCheck and pipeline security rules to Community Build.",
+         "sonarqube", "A quality gate written in Terraform",
+         [("https://registry.terraform.io/providers/muratcanozdemir/sonarqube/latest", "Provider"), (f"{GH}/sonarqube-go-client", "Go client"), (f"{GH}/sonar-shell-ci-plugin", "Plugin")]),
+        ("Can I use the S3 Vectors API without AWS?",
+         "Built a self-hosted vector store on MinIO and FAISS that speaks that API.",
+         "What you get",
+         "Search by meaning, keyword or both, from the AWS SDKs or a text API. Install with pip install s3-vectors-at-home.",
+         "s3-vectors", "A text search that matches a cat sentence to a kitten query",
+         [(f"{GH}/s3-vectors-at-home", "s3-vectors-at-home")]),
+     ]),
+]
 
-page = f'''<!doctype html>
+
+def picture(image, alt, root="../"):
+    file = image if "." in image else f"{image}.webp"
+    return f'<img class="art" src="{root}images/{file}" alt="{escape(alt)}" loading="lazy">'
+
+
+def page(path, title, description, main):
+    root = "../" if path else ""
+    nav = "".join(f'\n      <a class="pill__jump" href="{root}{p}/"{current}>{label}</a>'
+                  for p, label in (("security", "Security"), ("bioinformatics", "Bioinformatics"), ("infrastructure", "Infrastructure"), ("projects", "All projects"))
+                  for current in [' aria-current="page"' if p == path else ""])
+    url = f"{BASE}/{path}/" if path else f"{BASE}/"
+    html = f'''<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Murat Can Ozdemir: bioinformatics, security and infrastructure</title>
-  <meta name="description" content="Bioinformatics, security architecture, infrastructure and software work by Murat Can Ozdemir.">
-  <meta property="og:title" content="Murat Can Ozdemir">
-  <meta property="og:description" content="Bioinformatics, security architecture, infrastructure and software work.">
-  <meta property="og:url" content="{BASE}/">
-  <link rel="canonical" href="{BASE}/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <title>{escape(title)}</title>
+  <meta name="description" content="{escape(description)}">
+  <meta property="og:title" content="{escape(title)}">
+  <meta property="og:description" content="{escape(description)}">
+  <meta property="og:url" content="{url}">
+  <link rel="canonical" href="{url}">
+  <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{root}style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <nav class="pill" aria-label="Site">
-      <a class="pill__name" href="./">Murat Can Ozdemir</a>
-      <a class="pill__jump" href="#security">Security</a>
-      <a class="pill__jump" href="#bio">Bioinformatics</a>
-      <a class="pill__jump" href="#tools">Tools</a>
-      <a class="pill__jump" href="#books">Books</a>
+      <a class="pill__name" href="{root or "./"}">Murat Can Ozdemir</a>{nav}
       <a href="{GITHUB}">GitHub</a>
     </nav>
   </header>
 
   <main id="main">
-    <section class="hero">
+{main}
+  </main>
+
+  <footer class="foot">
+    <div class="container">
+      <p class="foot__name">Murat Can Ozdemir</p>
+      <p class="foot__links"><a href="{root}security/">Security</a> <a href="{root}bioinformatics/">Bioinformatics</a> <a href="{root}infrastructure/">Infrastructure</a> <a href="{root}projects/">All projects</a> <a href="{GITHUB}">GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>
+'''
+    out = Path(__file__).parent / path
+    out.mkdir(exist_ok=True)
+    (out / "index.html").write_text(html, encoding="utf-8")
+
+
+def front():
+    doors = "\n".join(
+        f'''          <li class="tile" id="{anchor}">
+            {picture(image, "", "")}
+            <h2><a href="{path}/">{escape(title)}</a></h2>
+            <p class="tile__line">{escape(line)}</p>
+          </li>'''
+        for anchor, (path, title, line, image, _) in zip(("security", "bio", "tools"), ROLES))
+    page("", "Murat Can Ozdemir: security, bioinformatics and infrastructure",
+         "AI security architecture, bioinformatics and infrastructure work by Murat Can Ozdemir.",
+         f'''    <section class="hero">
       <div class="container hero__in">
-        <h1>Bioinformatics, security and infrastructure</h1>
-        <p class="lead">Architecture studies, benchmarks, pipeline tools and software by Murat Can Ozdemir.</p>
-        <p class="hero__actions">
-          <a class="key key--primary" href="#security">See the work</a>
-          <a class="key" href="{GITHUB}">GitHub profile</a>
-        </p>
+        <h1>I secure AI and infrastructure for regulated science</h1>
+        <p class="lead">Security architecture, bioinformatics and platform engineering. Start with the question closest to yours.</p>
       </div>
     </section>
 
-    <section class="section section--first" id="security" aria-labelledby="security-h">
+    <section class="section section--first" aria-label="Where to start">
+      <div class="container">
+        <ul class="doors">
+{doors}
+        </ul>
+        <p class="more"><a class="key" href="projects/">All projects</a></p>
+      </div>
+    </section>''')
+
+
+def role(path, title, intro, _, cases):
+    body = "\n".join(
+        f'''        <article class="case">
+          <a href="../images/{image if "." in image else image + ".webp"}">{picture(image, alt)}</a>
+          <div class="case__text">
+            <h2>{escape(question)}</h2>
+            <p><b>What I did.</b> {escape(did)}</p>
+            <p><b>{label}.</b> {escape(found)}</p>
+            <p class="row__links">{" ".join(f'<a href="{url}">{escape(text)}</a>' for url, text in links)}</p>
+          </div>
+        </article>'''
+        for question, did, label, found, image, alt, links in cases)
+    page(path, f"{title}: Murat Can Ozdemir", intro,
+         f'''    <section class="section section--first">
+      <div class="container">
+        <h1>{escape(title)}</h1>
+        <p class="lead intro">{escape(intro)}</p>
+{body}
+      </div>
+    </section>''')
+
+
+front()
+for r in ROLES:
+    role(*r)
+
+tools = "\n".join(tile(*t) for t in TOOLS)
+books = "\n".join(tile(*b) for b in BOOKS)
+bio = rows(BIO)
+other = rows(OTHER)
+security = rows(SECURITY)
+more_tools = group(*SONARQUBE) + "\n" + rows(MORE_TOOLS)
+
+
+page("projects", "All projects: Murat Can Ozdemir", "Every project by Murat Can Ozdemir, by subject.",
+     f'''    <section class="section section--first">
+      <div class="container">
+        <h1>All projects</h1>
+      </div>
+    </section>
+
+    <section class="section" id="security" aria-labelledby="security-h">
       <div class="container">
         <h2 id="security-h">Security and architecture</h2>
-        <ul class="rows">
+        <div class="split">
+          <figure class="showcase">
+            <a href="{BASE}/agent-security-architecture/"><img class="figure-plot" src="../images/security.webp" width="1104" height="1152" alt="Three zones: an untrusted agent runtime, a control zone with guardrails, a tool gateway and human approval, and a data zone with business systems and regulated records"></a>
+            <figcaption>
+              <h3><a href="{BASE}/agent-security-architecture/">Where the controls sit</a></h3>
+              <p>Outside the agent, where a prompt cannot change them. A design for a fictional company.</p>
+            </figcaption>
+          </figure>
+          <ul class="rows">
 {security}
-        </ul>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -138,7 +301,7 @@ page = f'''<!doctype html>
         <h2 id="bio-h">Bioinformatics</h2>
         <div class="split">
           <figure class="showcase">
-            <a href="{BASE}/cell-sift/"><img class="figure-plot" src="images/cell-sift.webp" width="1104" height="1152" alt="Map of single cells as a neural network sees them: cells carrying a pair of proteins form separate islands, with many three-protein cells scattered between"></a>
+            <a href="{BASE}/cell-sift/"><img class="figure-plot" src="../images/cell-sift.webp" width="1104" height="1152" alt="Map of single cells as a neural network sees them: cells carrying a pair of proteins form separate islands, with many three-protein cells scattered between"></a>
             <figcaption>
               <h3><a href="{BASE}/cell-sift/">cell-sift</a></h3>
               <p>Which flow cytometry barcodes stay distinct, and which get confused. Exploratory, on public data.</p>
@@ -179,16 +342,4 @@ page = f'''<!doctype html>
 {other}
         </ul>
       </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <div class="container">
-      <p class="foot__name">Murat Can Ozdemir</p>
-      <p class="foot__links"><a href="{GITHUB}">GitHub</a> <a href="{GITHUB}?tab=repositories">All repositories</a></p>
-    </div>
-  </footer>
-</body>
-</html>
-'''
-Path(__file__).with_name("index.html").write_text(page, encoding="utf-8")
+    </section>''')

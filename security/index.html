@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security and architecture: Murat Can Ozdemir</title>
+  <meta name="description" content="Decisions, trade-offs and controls, and what each one does not cover.">
+  <meta property="og:title" content="Security and architecture: Murat Can Ozdemir">
+  <meta property="og:description" content="Decisions, trade-offs and controls, and what each one does not cover.">
+  <meta property="og:url" content="https://muratcanozdemir.github.io/security/">
+  <link rel="canonical" href="https://muratcanozdemir.github.io/security/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="pill" aria-label="Site">
+      <a class="pill__name" href="../">Murat Can Ozdemir</a>
+      <a class="pill__jump" href="../security/" aria-current="page">Security</a>
+      <a class="pill__jump" href="../bioinformatics/">Bioinformatics</a>
+      <a class="pill__jump" href="../infrastructure/">Infrastructure</a>
+      <a class="pill__jump" href="../projects/">All projects</a>
+      <a href="https://github.com/muratcanozdemir">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section section--first">
+      <div class="container">
+        <h1>Security and architecture</h1>
+        <p class="lead intro">Decisions, trade-offs and controls, and what each one does not cover.</p>
+        <article class="case">
+          <a href="../images/security.webp"><img class="art" src="../images/security.webp" alt="Trust zones: an untrusted agent runtime, a control zone and a data zone" loading="lazy"></a>
+          <div class="case__text">
+            <h2>Can a regulated lab let AI agents act in its systems?</h2>
+            <p><b>What I did.</b> Wrote a reference architecture, risk assessment and CISO summary for a fictional life sciences company.</p>
+            <p><b>What I concluded.</b> Yes, through one controlled route, with a person approving every change and no direct writes to regulated records. Prompt injection can be contained but not removed. A wrong agent draft approved into a regulated record stays above risk appetite, so that use waits for further controls. This is a design, not a built system.</p>
+            <p class="row__links"><a href="https://muratcanozdemir.github.io/agent-security-architecture/ciso-summary/">CISO summary</a> <a href="https://muratcanozdemir.github.io/agent-security-architecture/">Architecture</a></p>
+          </div>
+        </article>
+        <article class="case">
+          <a href="../images/gated.webp"><img class="art" src="../images/gated.webp" alt="A download is scanned and allowed or denied, in one of two modes" loading="lazy"></a>
+          <div class="case__text">
+            <h2>Can a bad package be stopped as it is installed?</h2>
+            <p><b>What I did.</b> Built gated, a daemon that scans what package managers download and applies policy to it.</p>
+            <p><b>What I found.</b> It depends on privilege. With kernel permission events the installer is held until the verdict. Without them gated races the package manager and can lose, and it then says so in the installer’s own output.</p>
+            <p class="row__links"><a href="https://github.com/muratcanozdemir/gated">gated</a></p>
+          </div>
+        </article>
+        <article class="case">
+          <a href="../images/cert-checker.webp"><img class="art" src="../images/cert-checker.webp" alt="cert-checker output for github.com and google.com" loading="lazy"></a>
+          <div class="case__text">
+            <h2>Will Chrome’s P-256 change affect my TLS hosts?</h2>
+            <p><b>What I did.</b> Built cert-checker, which follows every certificate path to a root in the Chrome Root Store.</p>
+            <p><b>What I found.</b> On 22 December 2026, github.com served an ECDSA chain through a P-256 intermediate, which is affected, and an RSA chain, which is not. google.com was not affected. Chrome intends to apply the change from 15 March 2027.</p>
+            <p class="row__links"><a href="https://muratcanozdemir.github.io/cert-checker/">cert-checker</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container">
+      <p class="foot__name">Murat Can Ozdemir</p>
+      <p class="foot__links"><a href="../security/">Security</a> <a href="../bioinformatics/">Bioinformatics</a> <a href="../infrastructure/">Infrastructure</a> <a href="../projects/">All projects</a> <a href="https://github.com/muratcanozdemir">GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>
