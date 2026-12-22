@@ -3,9 +3,10 @@
   if (document.querySelector(".mco-bar")) return;
   const sections = [
     ["security/", "Security", ["agent-security-architecture", "cert-checker"]],
-    ["bioinformatics/", "Bioinformatics", ["cell-sift", "nf-doctor", "morpha"]],
+    ["bioinformatics/", "Bioinformatics", ["cell-sift", "nf-doctor"]],
     ["infrastructure/", "Infrastructure", ["Terraform-visualizer"]],
-    ["projects/", "All projects", ["lattice", "grease", "notecast-py", "data_structures", "pythonings", "Python-Data-Science", "white-hacker-tools", "waveguide"]],
+    ["software/", "Software", ["data_structures", "morpha"]],
+    ["projects/", "All projects", ["lattice", "grease", "notecast-py", "pythonings", "Python-Data-Science", "white-hacker-tools", "waveguide"]],
   ];
   const site = location.pathname.split("/")[1];
   const link = (href, text) => Object.assign(document.createElement("a"), { href, textContent: text });

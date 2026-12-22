@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software engineering: Murat Can Ozdemir</title>
+  <meta name="description" content="Larger codebases, with their size and how they are tested.">
+  <meta property="og:title" content="Software engineering: Murat Can Ozdemir">
+  <meta property="og:description" content="Larger codebases, with their size and how they are tested.">
+  <meta property="og:url" content="https://muratcanozdemir.github.io/software/">
+  <link rel="canonical" href="https://muratcanozdemir.github.io/software/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="pill" aria-label="Site">
+      <a class="pill__name" href="../">Murat Can Ozdemir</a>
+      <a class="pill__jump" href="../security/">Security</a>
+      <a class="pill__jump" href="../bioinformatics/">Bioinformatics</a>
+      <a class="pill__jump" href="../infrastructure/">Infrastructure</a>
+      <a class="pill__jump" href="../software/" aria-current="page">Software</a>
+      <a class="pill__jump" href="../projects/">All projects</a>
+      <a href="https://github.com/muratcanozdemir">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section section--first">
+      <div class="container">
+        <h1>Software engineering</h1>
+        <p class="lead intro">Larger codebases, with their size and how they are tested.</p>
+        <article class="case">
+          <a href="../images/data-structures.webp"><img class="art" src="../images/data-structures.webp" alt="The Data Structures book" loading="lazy"></a>
+          <div class="case__text">
+            <h2>Can I build the systems I would otherwise only describe?</h2>
+            <p><b>What I did.</b> Implemented data structures and distributed-systems algorithms in Python, and systems built from them in Go, as a book with the code.</p>
+            <p><b>What you get.</b> About 60,000 lines of code and 34,000 of tests: Raft, a SQL database, a message broker and more, with fuzzing and a linearizability checker.</p>
+            <p class="row__links"><a href="https://muratcanozdemir.github.io/data_structures/">Read the book</a> <a href="https://github.com/muratcanozdemir/data_structures">Code</a></p>
+          </div>
+        </article>
+        <article class="case">
+          <a href="../images/morpha.webp"><img class="art" src="../images/morpha.webp" alt="A short morpha example with component trees" loading="lazy"></a>
+          <div class="case__text">
+            <h2>How do I know an image algorithm gives the right answer?</h2>
+            <p><b>What I did.</b> Built morpha, a Python image-processing library with its hot loops in Rust, about 38,000 lines without tests.</p>
+            <p><b>What I found.</b> Release 0.2.0 changed many outputs, and lists them as breaking changes. The tests check algorithms against brute-force versions of their definitions and compare with libraries such as scikit-image and SciPy.</p>
+            <p class="row__links"><a href="https://muratcanozdemir.github.io/morpha/">Documentation</a> <a href="https://github.com/muratcanozdemir/morpha">Code</a></p>
+          </div>
+        </article>
+        <article class="case">
+          <a href="../images/anypoint.webp"><img class="art" src="../images/anypoint.webp" alt="Go code that lists Anypoint environments" loading="lazy"></a>
+          <div class="case__text">
+            <h2>Can a vendor platform be scripted without its heavy CLI?</h2>
+            <p><b>What I did.</b> Wrote a Go client library and command line tool for the MuleSoft Anypoint Platform, about 21,000 lines without tests.</p>
+            <p><b>What you get.</b> A library that uses only the standard library, and a single binary for Linux, macOS and Windows with checksums and build provenance.</p>
+            <p class="row__links"><a href="https://github.com/muratcanozdemir/anypoint-go-client">anypoint-go-client</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container">
+      <p class="foot__name">Murat Can Ozdemir</p>
+      <p class="foot__links"><a href="../security/">Security</a> <a href="../bioinformatics/">Bioinformatics</a> <a href="../infrastructure/">Infrastructure</a> <a href="../software/">Software</a> <a href="../projects/">All projects</a> <a href="https://github.com/muratcanozdemir">GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>

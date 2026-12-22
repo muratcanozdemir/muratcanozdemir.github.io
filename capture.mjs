@@ -6,7 +6,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 const [out, only] = process.argv.slice(2);
-const sites = [...["lattice", "cert-checker", "grease", "notecast-py", "gated", "assay", "s3-vectors", "sonarqube", "door-security"].map((n) => [`figures/${n}.html`, n, "true", null, [640, 400]]),
+const sites = [...["lattice", "cert-checker", "grease", "notecast-py", "gated", "assay", "s3-vectors", "sonarqube", "door-security", "door-software", "morpha", "anypoint"].map((n) => [`figures/${n}.html`, n, "true", null, [640, 400]]),
   ["figures/security.html", "security", "true", null, [552, 576]],
   ["data_structures", "data-structures"], ["pythonings"],
   ["Python-Data-Science", "python-data-science"], ["white-hacker-tools"], ["waveguide"],
