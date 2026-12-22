@@ -18,16 +18,19 @@ TOOLS = [
 MORE_TOOLS = [
     (f"{GITHUB}/terraform-provider-sonarqube", "terraform-provider-sonarqube", "Manages SonarQube projects, quality gates, permissions and more with Terraform."),
     (f"{GITHUB}/sonarqube-go-client", "sonarqube-go-client", "A Go client and CLI for the SonarQube Server web APIs."),
+    (f"{GITHUB}/sonar-shell-ci-plugin", "sonar-shell-ci-plugin", "SonarQube rules for shell scripts and CI pipelines, built on ShellCheck."),
     (f"{GITHUB}/anypoint-go-client", "anypoint-go-client", "A Go library and single-binary CLI for the MuleSoft Anypoint Platform."),
     (f"{GITHUB}/s3-vectors-at-home", "s3-vectors-at-home", "A self-hosted vector store on MinIO and FAISS that speaks the Amazon S3 Vectors API."),
     (f"{BASE}/pr-drift/", "pr-drift", "Scores how far a pull request departs from a repository\u2019s history, using compression."),
     (f"{GITHUB}/codegraph-lsp", "codegraph-lsp", "Network analysis of a codebase, built from language server output."),
+    (f"{BASE}/morpha/", "morpha", "Mathematical morphology and component trees for images, in Python with Rust hot loops."),
 ]
 BOOKS = [
     ("data_structures", "data-structures", "Data Structures", "Data structures and distributed-systems algorithms, with systems built from them."),
     ("pythonings", "pythonings", "pythonings", "Rustlings-style exercises for advanced Python."),
     ("Python-Data-Science", "python-data-science", "Python Data Science", "Machine-learning projects from 2019, revised for current libraries."),
     ("white-hacker-tools", "white-hacker-tools", "ops://cheatsheets", "Command references for security, infrastructure and platform work."),
+    ("waveguide", "waveguide", "waveguide", "Signals and wireless communications, as a book with demos that run in your browser."),
 ]
 # Text rows: (link, title, one line)
 BIO = [
