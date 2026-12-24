@@ -6,7 +6,7 @@
     ["bioinformatics/", "Bioinformatics", ["cell-sift", "nf-doctor"]],
     ["infrastructure/", "Infrastructure", ["Terraform-visualizer"]],
     ["software/", "Software", ["data_structures", "morpha"]],
-    ["projects/", "All projects", ["lattice", "grease", "notecast-py", "pythonings", "Python-Data-Science", "white-hacker-tools", "waveguide"]],
+    ["projects/", "All projects", ["lattice", "grease", "notecast-py", "pythonings", "Python-Data-Science", "white-hacker-tools", "waveguide", "underkube", "continuum", "msc-thesis-demo"]],
   ];
   const site = location.pathname.split("/")[1];
   const link = (href, text) => Object.assign(document.createElement("a"), { href, textContent: text });

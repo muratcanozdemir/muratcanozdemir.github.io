@@ -30,6 +30,8 @@ BOOKS = [
     ("Python-Data-Science", "python-data-science", "Python Data Science", "Machine-learning projects from 2019, revised for current libraries."),
     ("white-hacker-tools", "white-hacker-tools", "ops://cheatsheets", "Command references for security, infrastructure and platform work."),
     ("waveguide", "waveguide", "waveguide", "Signals and wireless communications, as a book with demos that run in your browser."),
+    ("underkube", "underkube", "underkube", "Kubernetes from the Linux kernel upwards, as a book of experiments."),
+    ("continuum", "continuum", "Continuum", "Partial differential equations you can play with, each checked against a reference."),
 ]
 # Text rows: (link, title, one line)
 BIO = [
@@ -46,6 +48,7 @@ SECURITY = [
     (f"{GITHUB}/gated", "gated", "Scans packages as they are installed and blocks those that break policy."),
 ]
 OTHER = [
+    (f"{BASE}/msc-thesis-demo/", "Hyperspectral pixel classification", "A demo of my 2016 MSc thesis, with its networks retrained in 2026."),
     (f"{BASE}/claude-code-reality-check/", "Claude Code reality check", "Do popular Claude Code tips contradict each other? A Lean 4 check with an interactive dashboard."),
     (f"{BASE}/chess-endgames/", "chess-endgames", "How strong players scored in endgames, next to what the tablebase says."),
     (f"{BASE}/RSA/", "RSA padding demo", "Textbook RSA repeats itself and forges a signature; OAEP beside it. Rust, run in your browser."),
