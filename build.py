@@ -58,6 +58,51 @@ OTHER = [
 ]
 
 
+# Topics that cut across the sections, by title. Every entry on the list of all projects needs some.
+TAGS = {
+    "Where the controls sit": ("Security", "AI and ML"),
+    "CISO summary": ("Security", "AI and ML"),
+    "Agent security architecture": ("Security", "AI and ML", "Infrastructure"),
+    "gated": ("Security", "Developer tools"),
+    "cell-sift": ("Bioinformatics", "Data", "AI and ML"),
+    "assay": ("Bioinformatics", "AI and ML", "Data"),
+    "somabench": ("Bioinformatics", "Data"),
+    "nf-doctor": ("Bioinformatics", "Infrastructure", "Developer tools"),
+    "morpha": ("Image analysis", "Maths and simulation", "Developer tools", "Software engineering"),
+    "advanced-nn": ("AI and ML", "Maths and simulation"),
+    "mlops-demo": ("AI and ML", "Infrastructure", "Bioinformatics"),
+    "Terraform State Visualizer": ("Infrastructure", "Developer tools"),
+    "lattice": ("Data", "AI and ML", "Developer tools"),
+    "cert-checker": ("Security", "Infrastructure", "Developer tools"),
+    "grease": ("AI and ML", "Developer tools"),
+    "notecast": ("AI and ML", "Data"),
+    "SonarQube tooling": ("Infrastructure", "Developer tools", "Security", "Software engineering"),
+    "anypoint-go-client": ("Infrastructure", "Developer tools", "Software engineering"),
+    "s3-vectors-at-home": ("Infrastructure", "Data", "AI and ML"),
+    "pr-drift": ("Developer tools", "Data", "Software engineering"),
+    "codegraph-lsp": ("Developer tools", "Data", "Software engineering"),
+    "Data Structures": ("Books and guides", "Infrastructure", "Data", "Software engineering"),
+    "pythonings": ("Books and guides", "Developer tools", "Software engineering"),
+    "Python Data Science": ("Books and guides", "AI and ML", "Data"),
+    "ops://cheatsheets": ("Books and guides", "Security", "Infrastructure"),
+    "waveguide": ("Signals", "Maths and simulation", "Books and guides"),
+    "underkube": ("Books and guides", "Infrastructure"),
+    "Continuum": ("Maths and simulation", "Books and guides"),
+    "Hyperspectral pixel classification": ("Remote sensing", "Image analysis", "AI and ML"),
+    "Claude Code reality check": ("AI and ML", "Maths and simulation", "Developer tools"),
+    "chess-endgames": ("Data",),
+    "RSA padding demo": ("Security", "Maths and simulation"),
+    "No sacred cows": ("Maths and simulation",),
+    "Culinaria": ("Data",),
+    "webapp-govsc": ("Infrastructure", "Software engineering"),
+}
+
+
+def tags(title):
+    items = "".join(f"<li>{escape(t)}</li>" for t in TAGS[title])
+    return f'\n          <ul class="tags" aria-label="Topics">{items}</ul>'
+
+
 def shot(image, eager=False):
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return f'<img class="shot" src="../images/{image}.webp" width="1280" height="800" alt="" {load}>'
@@ -67,7 +112,7 @@ def group(title, line, repos):
     links = " ".join(f'<a href="{GITHUB}/{repo}">{escape(text)}</a>' for repo, text in repos)
     return f'''          <li class="row row--group">
             <h3>{escape(title)}</h3>
-            <div><p class="tile__line">{escape(line)}</p><p class="row__links">{links}</p></div>
+            <div><p class="tile__line">{escape(line)}</p><p class="row__links">{links}</p>{tags(title)}</div>
           </li>'''
 
 
@@ -75,7 +120,7 @@ def tile(path, image, title, line, extra="", eager=False):
     return f'''        <li class="tile {extra}">
           {shot(image, eager)}
           <h3><a href="{BASE}/{path}/">{escape(title)}</a></h3>
-          <p class="tile__line">{escape(line)}</p>
+          <p class="tile__line">{escape(line)}</p>{tags(title)}
         </li>'''
 
 
@@ -83,7 +128,7 @@ def rows(items):
     return "\n".join(
         f'''          <li class="row">
             <h3><a href="{url}">{escape(title)}</a></h3>
-            <p class="tile__line">{escape(line)}</p>
+            <p class="tile__line">{escape(line)}</p>{tags(title)}
           </li>'''
         for url, title, line in items
     )
@@ -188,7 +233,7 @@ def picture(image, alt, root="../"):
     return f'<img class="art" src="{root}images/{file}" alt="{escape(alt)}" loading="lazy">'
 
 
-def page(path, title, description, main):
+def page(path, title, description, main, script=""):
     root = "../" if path else ""
     nav = "".join(f'\n      <a class="pill__jump" href="{root}{p}/"{current}>{label}</a>'
                   for p, label in (("security", "Security"), ("bioinformatics", "Bioinformatics"), ("infrastructure", "Infrastructure"), ("software", "Software"), ("projects", "All projects"))
@@ -206,7 +251,8 @@ def page(path, title, description, main):
   <meta property="og:url" content="{url}">
   <link rel="canonical" href="{url}">
   <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{root}style.css">
+  <link rel="stylesheet" href="{root}style.css">{f'''
+  <script src="{root}{script}" defer></script>''' if script else ""}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -311,7 +357,7 @@ page("projects", "All projects: Murat Can Ozdemir", "Every project by Murat Can 
             <a href="{BASE}/agent-security-architecture/"><img class="figure-plot" src="../images/security.webp" width="1104" height="1152" alt="Three zones: an untrusted agent runtime, a control zone with guardrails, a tool gateway and human approval, and a data zone with business systems and regulated records"></a>
             <figcaption>
               <h3><a href="{BASE}/agent-security-architecture/">Where the controls sit</a></h3>
-              <p>Outside the agent, where a prompt cannot change them. A design for a fictional company.</p>
+              <p>Outside the agent, where a prompt cannot change them. A design for a fictional company.</p>{tags("Where the controls sit")}
             </figcaption>
           </figure>
           <ul class="rows">
@@ -329,7 +375,7 @@ page("projects", "All projects: Murat Can Ozdemir", "Every project by Murat Can 
             <a href="{BASE}/cell-sift/"><img class="figure-plot" src="../images/cell-sift.webp" width="1104" height="1152" alt="Map of single cells as a neural network sees them: cells carrying a pair of proteins form separate islands, with many three-protein cells scattered between"></a>
             <figcaption>
               <h3><a href="{BASE}/cell-sift/">cell-sift</a></h3>
-              <p>Which flow cytometry barcodes stay distinct, and which get confused. Exploratory, on public data.</p>
+              <p>Which flow cytometry barcodes stay distinct, and which get confused. Exploratory, on public data.</p>{tags("cell-sift")}
             </figcaption>
           </figure>
           <ul class="rows">
@@ -367,4 +413,4 @@ page("projects", "All projects: Murat Can Ozdemir", "Every project by Murat Can 
 {other}
         </ul>
       </div>
-    </section>''')
+    </section>''', "filter.js")
