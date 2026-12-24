@@ -171,7 +171,7 @@ ROLES = [
          "Built morpha, a Python image-processing library with its hot loops in Rust, about 38,000 lines without tests.",
          "What I found",
          "Release 0.2.0 changed many outputs, and lists them as breaking changes. The tests check algorithms against brute-force versions of their definitions and compare with libraries such as scikit-image and SciPy.",
-         "morpha", "A short morpha example with component trees",
+         "morpha", "morpha\u2019s watershed demo: the gradient of a photo of coins, and the regions found",
          [(f"{BASE}/morpha/", "Documentation"), (f"{GH}/morpha", "Code")]),
         ("Can a vendor platform be scripted without its heavy CLI?",
          "Wrote a Go client library and command line tool for the MuleSoft Anypoint Platform, about 21,000 lines without tests.",

@@ -6,10 +6,11 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 const [out, only] = process.argv.slice(2);
-const sites = [...["lattice", "cert-checker", "grease", "notecast-py", "gated", "assay", "s3-vectors", "sonarqube", "door-security", "door-software", "morpha", "anypoint"].map((n) => [`figures/${n}.html`, n, "true", null, [640, 400]]),
+const sites = [...["lattice", "cert-checker", "grease", "notecast-py", "gated", "assay", "s3-vectors", "sonarqube", "door-security", "door-software", "anypoint"].map((n) => [`figures/${n}.html`, n, "true", null, [640, 400]]),
   ["figures/security.html", "security", "true", null, [552, 576]],
   ["data_structures", "data-structures"], ["pythonings"],
   ["Python-Data-Science", "python-data-science"], ["white-hacker-tools"], ["waveguide"], ["underkube"], ["continuum"],
+  ["morpha/demos/watershed", "morpha", "[...document.images].length === 2 && [...document.images].every((i) => i.complete && i.naturalWidth)", ["[data-demo] figure:nth-of-type(1)", "[data-demo] figure:nth-of-type(2)"]],
   ["cell-sift", "cell-sift", "document.querySelector('#map')?.width > 300 && !!document.querySelector('#mapKey span')", ["#mapKey span", "#map"]]];
 const profile = mkdtempSync(join(tmpdir(), "shots-"));
 const chrome = spawn("google-chrome", ["--headless=new", "--disable-gpu", "--hide-scrollbars", "--remote-debugging-port=0", "--user-data-dir=" + profile, "about:blank"], { stdio: "ignore" });
