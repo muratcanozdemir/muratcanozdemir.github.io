@@ -31,6 +31,7 @@ BOOKS = [
     ("white-hacker-tools", "white-hacker-tools", "ops://cheatsheets", "Command references for security, infrastructure and platform work."),
     ("waveguide", "waveguide", "waveguide", "Signals and wireless communications, as a book with demos that run in your browser."),
     ("underkube", "underkube", "underkube", "Kubernetes from the Linux kernel upwards, as a book of experiments."),
+    ("first-watch", "first-watch", "first-watch", "What changes on a managed cloud, learned on your own machine. Follows underkube."),
     ("continuum", "continuum", "Continuum", "Partial differential equations you can play with, each checked against a reference."),
 ]
 # Text rows: (link, title, one line)
@@ -54,6 +55,8 @@ OTHER = [
     (f"{BASE}/RSA/", "RSA padding demo", "Textbook RSA repeats itself and forges a signature; OAEP beside it. Rust, run in your browser."),
     (f"{BASE}/no-sacred-cows/", "No sacred cows", "Philosophical arguments taken apart in Lean 4."),
     (f"{BASE}/culinaria/", "Culinaria", "What sets cuisines apart, as a family tree built from their ingredients."),
+    (f"{BASE}/shiftline/", "shiftline", "State machines for food orders, with a call centre console demo on synthetic data."),
+    (f"{BASE}/vitae-ordo/", "vitae-ordo", "A children\u2019s game: pick clues until one animal, plant or insect fits."),
     (f"{GITHUB}/webapp-govsc", "webapp-govsc", "One SQLite-backed web app served from C, Go and CGI, benchmarked."),
 ]
 
@@ -87,6 +90,9 @@ TAGS = {
     "ops://cheatsheets": ("Books and guides", "Security", "Infrastructure"),
     "waveguide": ("Signals", "Maths and simulation", "Books and guides"),
     "underkube": ("Books and guides", "Infrastructure"),
+    "first-watch": ("Books and guides", "Infrastructure"),
+    "shiftline": ("Software engineering",),
+    "vitae-ordo": ("Games",),
     "Continuum": ("Maths and simulation", "Books and guides"),
     "Hyperspectral pixel classification": ("Remote sensing", "Image analysis", "AI and ML"),
     "Claude Code reality check": ("AI and ML", "Maths and simulation", "Developer tools"),
