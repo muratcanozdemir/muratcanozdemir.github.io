@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Writes the front page, the three role pages and the list of all projects. Run: python3 build.py"""
+import math
 from html import escape
 from pathlib import Path
 
@@ -28,13 +29,26 @@ BOOKS = [
     ("data_structures", "data-structures", "Data Structures", "Data structures and distributed-systems algorithms, with systems built from them."),
     ("beyond-coverage", "beyond-coverage", "Beyond Coverage", "What passing tests have not shown: testing techniques, tried on real projects."),
     ("pythonings", "pythonings", "pythonings", "Rustlings-style exercises for advanced Python."),
-    ("Python-Data-Science", "python-data-science", "Python Data Science", "Machine-learning projects from 2019, revised for current libraries."),
+    ("Python-Data-Science", "python-data-science", "Python Data Science", "Machine-learning projects from 2019, revisited, with older methods scored against newer ones."),
     ("white-hacker-tools", "white-hacker-tools", "ops://cheatsheets", "Command references for security, infrastructure and platform work."),
-    ("waveguide", "waveguide", "waveguide", "Signals and wireless communications, as a book with demos that run in your browser."),
+    ("waveguide", "waveguide", "waveguide", "The telecommunications stack, from signals to cellular systems, as a book with demos that run in your browser."),
     ("underkube", "underkube", "underkube", "Kubernetes from the Linux kernel upwards, as a book of experiments."),
     ("first-watch", "first-watch", "first-watch", "What changes on a managed cloud, learned on your own machine. Follows underkube."),
     ("continuum", "continuum", "Continuum", "Partial differential equations you can play with, each checked against a reference."),
 ]
+# Covers for the books page and the front page, by repository: (hue, motif, question)
+COVERS = {
+    "data_structures": (255, "tree", "How do a database, a message broker or Raft work inside?"),
+    "beyond-coverage": (25, "gaps", "What do passing tests still miss?"),
+    "pythonings": (95, "indent", "Can you fix broken Python until it passes?"),
+    "Python-Data-Science": (305, "scatter", "Does the newer model really do better?"),
+    "white-hacker-tools": (150, "prompt", "What was that command again?"),
+    "waveguide": (220, "waves", "How does a bit get through the air?"),
+    "underkube": (275, "layers", "Why did the pod die?"),
+    "first-watch": (60, "beacon", "What changes when someone else runs the cluster?"),
+    "continuum": (190, "bells", "Can you watch an equation being solved?"),
+}
+
 # Text rows: (link, title, one line)
 BIO = [
     (f"{GITHUB}/assay", "assay", "Tests whether a pre-trained biological model beats a tuned baseline on identical splits."),
@@ -242,6 +256,77 @@ ROLES = [
 ]
 
 
+def motif(kind):
+    """The drawing on a cover, in a 200 by 150 box."""
+    line = lambda pts, o=1: f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" opacity="{o:.2f}"/>'
+    dot = lambda x, y, r=5, o=1: f'<circle class="fill" cx="{x:.1f}" cy="{y:.1f}" r="{r}" opacity="{o:.2f}"/>'
+    box = lambda x, y, w, h, o=1: f'<rect class="fill" x="{x}" y="{y}" width="{w}" height="{h}" rx="3" opacity="{o:.2f}"/>'
+    if kind == "tree":
+        levels = [[(100, 20)], [(55, 65), (145, 65)], [(30, 115), (80, 115), (120, 115), (170, 115)]]
+        parts = [line([p, c], .5) for up, down in zip(levels, levels[1:]) for i, p in enumerate(up) for c in down[2 * i:2 * i + 2]]
+        parts += [dot(x, y, 9) for level in levels for x, y in level]
+    elif kind == "gaps":
+        missed = {(1, 4), (3, 1), (4, 6)}
+        parts = [f'<rect x="{22 + c * 20}" y="{22 + r * 20}" width="14" height="14" rx="3"/>' if (r, c) in missed
+                 else box(22 + c * 20, 22 + r * 20, 14, 14, .55) for r in range(6) for c in range(8)]
+    elif kind == "indent":
+        rows_ = [(0, 90), (1, 70), (2, 110), (2, 60), (1, 100), (2, 80), (0, 50)]
+        parts = [box(30 + d * 22, 18 + i * 17, w, 8, 1 if i == 3 else .45) for i, (d, w) in enumerate(rows_)]
+    elif kind == "scatter":
+        parts = [dot(20 + i * 8.4, 125 - i * 4.6 + 14 * math.sin(i * 2.7), 3.5, .6) for i in range(20)]
+        parts += [line([(20, 126), (180, 36)])]
+    elif kind == "prompt":
+        parts = [line([(30, 40), (55, 60), (30, 80)]), box(70, 74, 40, 7)]
+        parts += [box(30, 100 + i * 15, w, 6, .4) for i, w in enumerate((130, 95, 115))]
+    elif kind == "waves":
+        parts = [line([(x, 75 + a * math.sin(x / p) * math.sin(math.pi * (x - 10) / 180)) for x in range(10, 191, 2)], o)
+                 for a, p, o in ((52, 9, 1), (38, 15, .6), (24, 5, .35))]
+    elif kind == "layers":
+        parts = [f'<path d="M100 {y} L175 {y + 25} L100 {y + 50} L25 {y + 25} Z" opacity="{o}"/>' for y, o in ((15, 1), (42, .65), (69, .45), (90, .25))]
+    elif kind == "beacon":
+        parts = [f'<path d="M{100 - r} 125 A{r} {r} 0 0 1 {100 + r} 125" opacity="{o}"/>' for r, o in ((30, 1), (55, .65), (80, .4), (105, .2))]
+        parts += [line([(100, 125), (165, 45)]), dot(100, 125, 8), dot(140, 76, 5)]
+    else:  # bells: a pulse spreading as heat does
+        parts = [line([(x, 128 - 1900 / s * math.exp(-((x - 100) / s) ** 2 / 2)) for x in range(10, 191, 3)], o)
+                 for s, o in ((17, 1), (27, .65), (42, .45), (65, .28))]
+    return f'<svg viewBox="0 0 200 150" aria-hidden="true">{"".join(parts)}</svg>'
+
+
+def cover(repo, title):
+    hue, kind, _ = COVERS[repo]
+    return f'''<span class="cover" style="--hue: {hue}">
+            <span class="cover__title">{escape(title).replace("_", "_<wbr>")}</span>
+            {motif(kind)}
+            <span class="cover__by">Murat Can Ozdemir</span>
+          </span>'''
+
+
+def books_page():
+    items = "\n".join(
+        f'''          <li class="book">
+            <a href="{BASE}/{repo}/" tabindex="-1" aria-hidden="true">{cover(repo, title)}</a>
+            <h2><a href="{BASE}/{repo}/">{escape(COVERS[repo][2])}</a></h2>
+            <p class="tile__line"><b>{escape(title)}.</b> {escape(line)}</p>
+            <p class="row__links"><a href="{BASE}/{repo}/">Read it</a> <a href="{GITHUB}/{repo}">Code</a></p>
+          </li>'''
+        for repo, _, title, line in BOOKS)
+    page("books", "Books: Murat Can Ozdemir", "Free books by Murat Can Ozdemir, with code you can run.",
+         f'''    <section class="section section--first">
+      <div class="container">
+        <h1>Books</h1>
+        <p class="lead intro">Free to read online, with the code beside them. Pick the question you want answered.</p>
+        <ul class="library">
+{items}
+        </ul>
+      </div>
+    </section>''')
+
+
+def shelf():
+    return "\n".join(f'          <li><a href="{BASE}/{repo}/" aria-label="{escape(title)}">{cover(repo, title)}</a></li>'
+                     for repo, _, title, _ in BOOKS)
+
+
 def picture(image, alt, root="../"):
     file = image if "." in image else f"{image}.webp"
     return f'<img class="art" src="{root}images/{file}" alt="{escape(alt)}" loading="lazy">'
@@ -250,7 +335,7 @@ def picture(image, alt, root="../"):
 def page(path, title, description, main, script=""):
     root = "../" if path else ""
     nav = "".join(f'\n      <a class="pill__jump" href="{root}{p}/"{current}>{label}</a>'
-                  for p, label in (("security", "Security"), ("bioinformatics", "Bioinformatics"), ("infrastructure", "Infrastructure"), ("software", "Software"), ("projects", "All projects"))
+                  for p, label in (("security", "Security"), ("bioinformatics", "Bioinformatics"), ("infrastructure", "Infrastructure"), ("software", "Software"), ("books", "Books"), ("projects", "All projects"))
                   for current in [' aria-current="page"' if p == path else ""])
     url = f"{BASE}/{path}/" if path else f"{BASE}/"
     html = f'''<!doctype html>
@@ -284,7 +369,7 @@ def page(path, title, description, main, script=""):
   <footer class="foot">
     <div class="container">
       <p class="foot__name">Murat Can Ozdemir</p>
-      <p class="foot__links"><a href="{root}security/">Security</a> <a href="{root}bioinformatics/">Bioinformatics</a> <a href="{root}infrastructure/">Infrastructure</a> <a href="{root}software/">Software</a> <a href="{root}projects/">All projects</a> <a href="{GITHUB}">GitHub</a></p>
+      <p class="foot__links"><a href="{root}security/">Security</a> <a href="{root}bioinformatics/">Bioinformatics</a> <a href="{root}infrastructure/">Infrastructure</a> <a href="{root}software/">Software</a> <a href="{root}books/">Books</a> <a href="{root}projects/">All projects</a> <a href="{GITHUB}">GitHub</a></p>
     </div>
   </footer>
 </body>
@@ -319,6 +404,16 @@ def front():
         </ul>
         <p class="more"><a class="key" href="projects/">All projects</a></p>
       </div>
+    </section>
+
+    <section class="section band" aria-labelledby="shelf-h">
+      <div class="container">
+        <h2 id="shelf-h">Books you can run</h2>
+        <ul class="shelf">
+{shelf()}
+        </ul>
+        <p class="more"><a class="key key--primary" href="books/">Browse the books</a></p>
+      </div>
     </section>''')
 
 
@@ -345,6 +440,7 @@ def role(path, title, intro, _, cases):
 
 
 front()
+books_page()
 for r in ROLES:
     role(*r)
 
@@ -413,7 +509,7 @@ page("projects", "All projects: Murat Can Ozdemir", "Every project by Murat Can 
 
     <section class="section band" id="books" aria-labelledby="books-h">
       <div class="container">
-        <h2 id="books-h">Books and references</h2>
+        <h2 id="books-h"><a href="../books/">Books and references</a></h2>
         <ul class="pairs">
 {books}
         </ul>
