@@ -5,7 +5,7 @@
     ["security/", "Security", ["agent-security-architecture", "cert-checker"]],
     ["bioinformatics/", "Bioinformatics", ["cell-sift", "nf-doctor"]],
     ["infrastructure/", "Infrastructure", ["Terraform-visualizer"]],
-    ["software/", "Software", ["data_structures", "morpha"]],
+    ["software/", "Software", ["data_structures", "beyond-coverage", "morpha"]],
     ["projects/", "All projects", ["lattice", "grease", "notecast-py", "pythonings", "Python-Data-Science", "white-hacker-tools", "waveguide", "underkube", "first-watch", "continuum", "msc-thesis-demo"]],
   ];
   const site = location.pathname.split("/")[1];
