@@ -6,7 +6,7 @@
     ["bioinformatics/", "Bioinformatics", ["cell-sift", "nf-doctor"]],
     ["infrastructure/", "Infrastructure", ["Terraform-visualizer"]],
     ["software/", "Software", ["morpha"]],
-    ["books/", "Books", ["data_structures", "beyond-coverage", "pythonings", "Python-Data-Science", "white-hacker-tools", "waveguide", "underkube", "first-watch", "continuum"]],
+    ["books/", "Books", ["data_structures", "beyond-coverage", "pythonings", "Python-Data-Science", "white-hacker-tools", "waveguide", "underkube", "first-watch", "continuum", "signalforge"]],
     ["projects/", "All projects", ["lattice", "grease", "notecast-py", "msc-thesis-demo"]],
   ];
   const site = location.pathname.split("/")[1];

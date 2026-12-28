@@ -35,6 +35,7 @@ BOOKS = [
     ("underkube", "underkube", "underkube", "Kubernetes from the Linux kernel upwards, as a book of experiments."),
     ("first-watch", "first-watch", "first-watch", "What changes on a managed cloud, learned on your own machine. Follows underkube."),
     ("continuum", "continuum", "Continuum", "Partial differential equations you can play with, each checked against a reference."),
+    ("signalforge", "signalforge", "Signalforge", "Well-known synth sounds, built from scratch in Rust and playable in your browser."),
 ]
 # Covers for the books page and the front page, by repository: (hue, motif, question)
 COVERS = {
@@ -47,6 +48,7 @@ COVERS = {
     "underkube": (275, "layers", "Why did the pod die?"),
     "first-watch": (60, "beacon", "What changes when someone else runs the cluster?"),
     "continuum": (190, "bells", "Can you watch an equation being solved?"),
+    "signalforge": (345, "keys", "How do you build a famous synth sound from nothing?"),
 }
 
 # Text rows: (link, title, one line)
@@ -110,6 +112,7 @@ TAGS = {
     "shiftline": ("Software engineering",),
     "vitae-ordo": ("Games",),
     "Continuum": ("Maths and simulation", "Books and guides"),
+    "Signalforge": ("Signals", "Maths and simulation", "Books and guides"),
     "Hyperspectral pixel classification": ("Remote sensing", "Image analysis", "AI and ML"),
     "Claude Code reality check": ("AI and ML", "Maths and simulation", "Developer tools"),
     "chess-endgames": ("Data",),
@@ -286,6 +289,10 @@ def motif(kind):
     elif kind == "beacon":
         parts = [f'<path d="M{100 - r} 125 A{r} {r} 0 0 1 {100 + r} 125" opacity="{o}"/>' for r, o in ((30, 1), (55, .65), (80, .4), (105, .2))]
         parts += [line([(100, 125), (165, 45)]), dot(100, 125, 8), dot(140, 76, 5)]
+    elif kind == "keys":
+        parts = [f'<rect x="{20 + i * 20}" y="45" width="20" height="90" rx="3"/>' for i in range(8)]
+        parts += [box(33 + i * 20, 45, 14, 52) for i in (0, 1, 3, 4, 5)]
+        parts += [line([(x, 22 + 12 * math.sin((x - 20) / 9)) for x in range(20, 181, 3)], .65)]
     else:  # bells: a pulse spreading as heat does
         parts = [line([(x, 128 - 1900 / s * math.exp(-((x - 100) / s) ** 2 / 2)) for x in range(10, 191, 3)], o)
                  for s, o in ((17, 1), (27, .65), (42, .45), (65, .28))]
