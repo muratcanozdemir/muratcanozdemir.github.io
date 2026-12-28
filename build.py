@@ -32,6 +32,7 @@ BOOKS = [
     ("waveguide", "waveguide", "waveguide", "Signals and wireless communications, as a book with demos that run in your browser."),
     ("underkube", "underkube", "underkube", "Kubernetes from the Linux kernel upwards, as a book of experiments."),
     ("first-watch", "first-watch", "first-watch", "What changes on a managed cloud, learned on your own machine. Follows underkube."),
+    ("beyond-coverage", "beyond-coverage", "Beyond Coverage", "What passing tests have not shown, as a book of experiments on real projects."),
     ("continuum", "continuum", "Continuum", "Partial differential equations you can play with, each checked against a reference."),
 ]
 # Text rows: (link, title, one line)
@@ -91,6 +92,7 @@ TAGS = {
     "waveguide": ("Signals", "Maths and simulation", "Books and guides"),
     "underkube": ("Books and guides", "Infrastructure"),
     "first-watch": ("Books and guides", "Infrastructure"),
+    "Beyond Coverage": ("Books and guides", "Software engineering", "Developer tools"),
     "shiftline": ("Software engineering",),
     "vitae-ordo": ("Games",),
     "Continuum": ("Maths and simulation", "Books and guides"),
