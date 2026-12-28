@@ -5,8 +5,9 @@
     ["security/", "Security", ["agent-security-architecture", "cert-checker"]],
     ["bioinformatics/", "Bioinformatics", ["cell-sift", "nf-doctor"]],
     ["infrastructure/", "Infrastructure", ["Terraform-visualizer"]],
-    ["software/", "Software", ["data_structures", "beyond-coverage", "morpha"]],
-    ["projects/", "All projects", ["lattice", "grease", "notecast-py", "pythonings", "Python-Data-Science", "white-hacker-tools", "waveguide", "underkube", "first-watch", "continuum", "msc-thesis-demo"]],
+    ["software/", "Software", ["morpha"]],
+    ["books/", "Books", ["data_structures", "beyond-coverage", "pythonings", "Python-Data-Science", "white-hacker-tools", "waveguide", "underkube", "first-watch", "continuum"]],
+    ["projects/", "All projects", ["lattice", "grease", "notecast-py", "msc-thesis-demo"]],
   ];
   const site = location.pathname.split("/")[1];
   const link = (href, text) => Object.assign(document.createElement("a"), { href, textContent: text });
