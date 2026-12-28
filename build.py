@@ -26,6 +26,7 @@ MORE_TOOLS = [
 ]
 BOOKS = [
     ("data_structures", "data-structures", "Data Structures", "Data structures and distributed-systems algorithms, with systems built from them."),
+    ("beyond-coverage", "beyond-coverage", "Beyond Coverage", "What passing tests have not shown: testing techniques, tried on real projects."),
     ("pythonings", "pythonings", "pythonings", "Rustlings-style exercises for advanced Python."),
     ("Python-Data-Science", "python-data-science", "Python Data Science", "Machine-learning projects from 2019, revised for current libraries."),
     ("white-hacker-tools", "white-hacker-tools", "ops://cheatsheets", "Command references for security, infrastructure and platform work."),
@@ -85,6 +86,7 @@ TAGS = {
     "pr-drift": ("Developer tools", "Data", "Software engineering"),
     "codegraph-lsp": ("Developer tools", "Data", "Software engineering"),
     "Data Structures": ("Books and guides", "Infrastructure", "Data", "Software engineering"),
+    "Beyond Coverage": ("Books and guides", "Developer tools", "Software engineering"),
     "pythonings": ("Books and guides", "Developer tools", "Software engineering"),
     "Python Data Science": ("Books and guides", "AI and ML", "Data"),
     "ops://cheatsheets": ("Books and guides", "Security", "Infrastructure"),
@@ -218,6 +220,12 @@ ROLES = [
          "About 60,000 lines of code and 34,000 of tests: Raft, a SQL database, a message broker and more, with fuzzing and a linearizability checker.",
          "data-structures", "The Data Structures book",
          [(f"{BASE}/data_structures/", "Read the book"), (f"{GH}/data_structures", "Code")]),
+        ("What do passing tests with full coverage still miss?",
+         "Tried testing techniques on my own projects at fixed commits, and wrote up each as a chapter with the script that reproduces it.",
+         "What I found",
+         "Seven bugs, six of them planted and one real, got past passing tests although the line had run. Removing redundant tests gained little: the gaps were the larger result.",
+         "beyond-coverage", "The Beyond Coverage book",
+         [(f"{BASE}/beyond-coverage/", "Read the book"), (f"{GH}/beyond-coverage", "Code")]),
         ("How do I know an image algorithm gives the right answer?",
          "Built morpha, a Python image-processing library with its hot loops in Rust, about 38,000 lines without tests.",
          "What I found",
